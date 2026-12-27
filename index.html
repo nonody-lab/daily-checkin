@@ -1,0 +1,1919 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<meta name="theme-color" content="#f2f3f8">
+<meta name="application-name" content="我要打卡">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="我要打卡">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<title>我要打卡 V5.9.2 · 生活记录</title>
+<script>
+window.onerror=function(msg,url,line){
+  var d=document.createElement('pre');
+  d.style.cssText='white-space:pre-wrap;color:#d93025;background:#fff0f0;padding:14px;margin:0;font-size:13px;z-index:9999;position:relative';
+  d.textContent='页面脚本出错：'+msg+'\n行号：'+line;
+  document.body.insertBefore(d,document.body.firstChild);
+};
+</script>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f2f3f8;
+  --bg-top:#e8ebfb;
+  --card:#ffffff;
+  --card-border:#eef0f6;
+  --text:#151821;
+  --text-2:#3e4352;
+  --muted:#7d8395;
+  --faint:#adb2c0;
+  --line:#e8eaf1;
+  --line-strong:#d9dde9;
+  --brand:#5261e8;
+  --brand-deep:#3d4bd0;
+  --brand-soft:#edf0ff;
+  --on-brand:#ffffff;
+  --focus-ring:rgba(82,97,232,.16);
+  --chip-active-bg:#181b26;
+  --chip-active-text:#ffffff;
+  --chip-bg:#f4f5f9;
+  --chk-bg:#f4f5f9;
+  --input-bg:#f5f6fa;
+  --input-focus:#ffffff;
+  --shadow:0 8px 28px rgba(31,39,79,.055),0 1px 2px rgba(31,39,79,.03);
+  --shadow-nav:0 12px 34px rgba(29,36,68,.16),0 1px 2px rgba(29,36,68,.05);
+  --indigo:#5261e8;
+  --indigo-soft:#edf0ff;
+  --sky:#2e93d5;
+  --sky-soft:#e8f5fd;
+  --amber:#c5852d;
+  --amber-soft:#fff4e2;
+  --violet:#7b6ee1;
+  --violet-soft:#f0edff;
+  --green:#2b9a75;
+  --green-soft:#e8f8f1;
+  --rose:#d65b84;
+  --rose-soft:#ffedf3;
+  --red:#d64551;
+  --red-soft:#ffedef;
+  --red-line:#f4c7cb;
+  --orange:#d37245;
+  --orange-soft:#fff0e7;
+  --teal:#2c9998;
+  --teal-soft:#e7f7f6;
+  --warn-bg:#fff8ea;
+  --warn-border:#f1ddba;
+  --warn-text:#94601e;
+  --red-bg:#fff0f1;
+  --red-border:#f4c7cb;
+  --red-text:#c43a44;
+  --done-bg:#effaf5;
+  --done-border:#bfe8d4;
+  --done-text:#24795a;
+  --period-bg:#fff7fa;
+  --period-border:#f2c8d7;
+  --period-text:#b24b71;
+  --period-strong:#d96b94;
+  --period-cell:#fff0f5;
+  --danger:#d64551;
+  --danger-soft:#fff0f1;
+  --danger-line:#f4c7cb;
+  --on-danger:#ffffff;
+  --quote-bg-1:#e8ecff;
+  --quote-bg-2:#f7f8ff;
+  --quote-border:#e0e5fd;
+  --quote-mark:rgba(82,97,232,.10);
+  --toast-bg:#191d2a;
+  --toast-text:#ffffff;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    color-scheme:dark;
+    --bg:#0e1017;
+    --bg-top:#171b2c;
+    --card:#181b24;
+    --card-border:#242836;
+    --text:#f2f4fa;
+    --text-2:#cbd0dd;
+    --muted:#949bac;
+    --faint:#697083;
+    --line:#282c3a;
+    --line-strong:#383d4f;
+    --brand:#97a3ff;
+    --brand-deep:#b0baff;
+    --brand-soft:#232b51;
+    --on-brand:#111522;
+    --focus-ring:rgba(151,163,255,.2);
+    --chip-active-bg:#f2f4fa;
+    --chip-active-text:#11141d;
+    --chip-bg:#222633;
+    --chk-bg:#222633;
+    --input-bg:#202431;
+    --input-focus:#1c2030;
+    --shadow:0 10px 30px rgba(0,0,0,.32),0 1px 2px rgba(0,0,0,.25);
+    --shadow-nav:0 14px 36px rgba(0,0,0,.5),0 1px 2px rgba(0,0,0,.25);
+    --indigo:#98a4ff;
+    --indigo-soft:#252d5a;
+    --sky:#6fc2fb;
+    --sky-soft:#182f45;
+    --amber:#f0b45e;
+    --amber-soft:#3a2e1d;
+    --violet:#b0a4ff;
+    --violet-soft:#2c2852;
+    --green:#6ed6ae;
+    --green-soft:#1b362c;
+    --rose:#ff9fc0;
+    --rose-soft:#3a2332;
+    --red:#ff8e97;
+    --red-soft:#3b2026;
+    --red-line:#64333d;
+    --orange:#ffab7f;
+    --orange-soft:#3b2a22;
+    --teal:#71d6d3;
+    --teal-soft:#1b3538;
+    --warn-bg:#32291a;
+    --warn-border:#5a4629;
+    --warn-text:#f3c17d;
+    --red-bg:#382126;
+    --red-border:#61353d;
+    --red-text:#ff9da5;
+    --done-bg:#1b322a;
+    --done-border:#2e5a4a;
+    --done-text:#91dfc0;
+    --period-bg:#31202c;
+    --period-border:#5b3449;
+    --period-text:#f3a3c0;
+    --period-strong:#ea7da5;
+    --period-cell:#392532;
+    --danger:#ff8e97;
+    --danger-soft:#3b2026;
+    --danger-line:#64333d;
+    --on-danger:#1c0a0d;
+    --quote-bg-1:#1d264e;
+    --quote-bg-2:#181c2c;
+    --quote-border:#2b355e;
+    --quote-mark:rgba(159,174,255,.09);
+    --toast-bg:#eef1ff;
+    --toast-text:#131623;
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{
+  margin:0;
+  padding-bottom:calc(108px + env(safe-area-inset-bottom));
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:14px;
+  line-height:1.5;
+  color:var(--text);
+  background:radial-gradient(1100px 460px at 50% -140px,var(--bg-top) 0%,var(--bg) 62%) no-repeat,var(--bg);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+button,input,textarea,select{font-family:inherit}
+button{color:inherit;touch-action:manipulation}
+button:focus-visible,.period-single:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+::selection{background:var(--brand);color:var(--on-brand)}
+.wrap{max-width:520px;margin:0 auto;padding:14px 16px 24px;position:relative}
+
+/* 顶部品牌栏与页面标题 */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 2px 15px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:12px;background:var(--brand);color:var(--on-brand);box-shadow:0 7px 16px rgba(82,97,232,.24);flex-shrink:0}
+.brand-mark svg{width:19px;height:19px}
+.brand-name{font-size:22px;font-weight:800;letter-spacing:-.7px;line-height:1.2;white-space:nowrap}
+.local-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);font-size:11px;font-weight:600;white-space:nowrap;box-shadow:0 1px 2px rgba(20,25,50,.03)}
+.local-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#32b783;box-shadow:0 0 0 3px rgba(50,183,131,.14)}
+.page-heading{padding:8px 4px 17px}
+.page-heading .eyebrow{font-size:12px;font-weight:700;color:var(--brand);letter-spacing:.5px;margin-bottom:5px}
+.page-heading h1{margin:0;font-size:29px;font-weight:800;letter-spacing:-.9px;line-height:1.25}
+.page-heading .page-sub{margin:7px 0 0;color:var(--muted);font-size:13px;line-height:1.6}
+
+/* 卡片与图标 */
+.card{position:relative;margin-bottom:12px;padding:16px;border:1px solid var(--card-border);border-radius:24px;background:var(--card);box-shadow:var(--shadow);overflow-wrap:break-word}
+.card::before{display:none}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;min-height:34px;margin-bottom:12px}
+.card-head h2{display:flex;align-items:center;gap:10px;min-width:0;margin:0;font-size:16px;font-weight:800;letter-spacing:-.2px;line-height:1.35;color:var(--text)}
+.ic{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:32px;height:32px;border-radius:11px;background:var(--indigo-soft);color:var(--indigo);line-height:1}
+.ic svg{display:block;width:18px;height:18px}
+.ic-todo{background:var(--indigo-soft);color:var(--indigo)}
+.ic-cycle{background:var(--amber-soft);color:var(--amber)}
+.ic-water{background:var(--sky-soft);color:var(--sky)}
+.ic-poop{background:var(--amber-soft);color:var(--amber)}
+.ic-sleep{background:var(--violet-soft);color:var(--violet)}
+.ic-daily{background:var(--green-soft);color:var(--green)}
+.ic-period{background:var(--rose-soft);color:var(--rose)}
+.ic-med{background:var(--red-soft);color:var(--red)}
+.ic-doc{background:var(--orange-soft);color:var(--orange)}
+.ic-expiry{background:var(--amber-soft);color:var(--amber)}
+.ic-diary{background:var(--green-soft);color:var(--green)}
+.ic-calendar{background:var(--indigo-soft);color:var(--indigo)}
+.ic-backup{background:var(--indigo-soft);color:var(--indigo)}
+.head-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px;margin-left:auto}
+.head-note{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
+.big{font-size:13px;font-weight:700;letter-spacing:-.1px;color:var(--muted);white-space:nowrap}
+.big b{font-size:20px;font-weight:800;letter-spacing:-.5px;color:var(--text);margin:0 2px;vertical-align:-1px}
+.muted{color:var(--muted);font-size:12px}
+.small{font-size:11px}
+.empty{padding:14px 8px;text-align:center;color:var(--muted);font-size:12px;line-height:1.6}
+
+/* 可折叠标题 */
+.fold-head{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:34px;padding:2px 0;border-radius:10px;cursor:pointer;-webkit-user-select:none;user-select:none;transition:opacity .15s}
+.fold-head:active{opacity:.72}
+.fold-title{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0;font-size:16px;font-weight:800;letter-spacing:-.2px;line-height:1.3}
+.fold-label{white-space:nowrap}
+.fold-count{display:inline-flex;align-items:center;margin:0;padding:4px 9px;border-radius:999px;background:var(--brand-soft);color:var(--brand);font-size:11px;font-weight:700;line-height:1.25;letter-spacing:0;white-space:nowrap}
+.fold-count.warn-count{background:var(--orange-soft);color:var(--orange)}
+.fold-arrow{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:25px;height:25px;border-radius:50%;background:var(--chk-bg);color:var(--muted);font-size:12px;transition:transform .2s ease,background .2s}
+.fold-arrow svg{display:block;width:14px;height:14px}
+.fold-arrow.open{transform:rotate(180deg)}
+
+/* 按钮、标签与表单 */
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 12px;border:1px solid transparent;border-radius:12px;background:var(--chk-bg);color:var(--text);font-size:13px;font-weight:600;line-height:1.3;white-space:nowrap;cursor:pointer;transition:transform .12s ease,opacity .12s ease,background .15s}
+.btn:active{transform:scale(.97);opacity:.86}
+.btn svg{display:block;width:15px;height:15px;flex-shrink:0}
+.btn.primary{width:100%;margin-top:10px;padding:11px 14px;border-color:transparent;border-radius:14px;background:var(--brand);color:var(--on-brand);font-size:14px;font-weight:800;box-shadow:0 8px 18px rgba(82,97,232,.22)}
+.btn.soft{flex:1;background:var(--brand-soft);color:var(--brand-deep);border-color:transparent;font-weight:700}
+.btn.sm{padding:6px 10px;border-radius:10px;background:var(--chk-bg);color:var(--text-2);font-size:12px;font-weight:700}
+.btn.btn-add{background:var(--brand);color:var(--on-brand);box-shadow:0 5px 12px rgba(82,97,232,.18)}
+.btn.danger{background:var(--danger-soft);color:var(--danger);border-color:var(--danger-line)}
+.btn.danger-btn{width:100%;margin-top:10px;padding:10px 12px;background:var(--danger-soft);color:var(--danger);border:1px solid var(--danger-line);font-weight:700}
+.input{width:100%;margin:0 0 8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--input-bg);color:var(--text);font-size:14px;line-height:1.4;outline:none;transition:border-color .15s,box-shadow .15s,background .15s}
+.input::placeholder{color:var(--faint);opacity:1}
+.input:focus{border-color:var(--brand);background:var(--input-focus);box-shadow:0 0 0 3px var(--focus-ring)}
+textarea.input{min-height:64px;resize:vertical}
+input[type="date"].input,input[type="month"].input{min-height:40px}
+.chips{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chips-label{min-width:24px;margin-right:1px;color:var(--muted);font-size:11px;font-weight:700}
+.chip{padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--text-2);font-size:12px;font-weight:600;line-height:1.25;cursor:pointer;transition:background .15s,color .15s,border-color .15s,transform .12s}
+.chip:active{transform:scale(.96)}
+.chip.active{background:var(--chip-active-bg);border-color:var(--chip-active-bg);color:var(--chip-active-text);font-weight:700;box-shadow:0 3px 8px rgba(20,25,50,.12)}
+.add-inline{display:flex;align-items:center;gap:6px;margin-top:8px}
+.add-inline .input{flex:1;min-width:0;margin:0;padding:8px 10px;background:var(--card);font-size:12px;border-radius:10px}
+.add-inline .btn.sm{background:var(--card);border:1px solid var(--line)}
+
+/* 每日一句与日期 */
+.tip-card{position:relative;margin-bottom:12px;border-radius:24px}
+.tip-card.daily-quote{
+  margin:0 0 4px;
+  padding:19px 20px 22px;
+  overflow:hidden;
+  border:1px solid var(--quote-border);
+  border-radius:26px;
+  background:linear-gradient(135deg,var(--quote-bg-1) 0%,var(--quote-bg-2) 100%);
+  color:var(--text);
+  text-align:left;
+  box-shadow:var(--shadow);
+}
+.tip-card.daily-quote::after{content:"\201C";position:absolute;right:17px;bottom:-29px;z-index:0;font-family:Georgia,"Times New Roman",serif;font-size:128px;font-weight:700;line-height:1;color:var(--quote-mark);pointer-events:none}
+.tip-card.daily-quote .tip-label{display:block;margin-bottom:9px;padding-right:92px;color:var(--brand);font-size:11px;font-weight:800;letter-spacing:2px;line-height:1.4}
+.tip-card.daily-quote .tip-label::before{content:"";display:inline-block;width:6px;height:6px;margin-right:6px;border-radius:50%;background:var(--brand);vertical-align:2px}
+.tip-card.daily-quote .quote-text{position:relative;z-index:1;margin:0;max-width:94%;color:var(--text);font-size:16px;font-weight:600;line-height:1.75;letter-spacing:.1px;text-wrap:pretty;overflow-wrap:anywhere}
+.tip-next{position:absolute;top:14px;right:14px;z-index:2;display:inline-flex;align-items:center;gap:4px;margin:0;padding:6px 9px 6px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--brand);font-size:11px;font-weight:700;line-height:1.2;cursor:pointer;box-shadow:0 2px 8px rgba(50,60,140,.06)}
+.tip-next:active{transform:scale(.96)}
+.tip-next svg{display:block;width:12px;height:12px}
+.date-jump{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:0;padding:15px 4px 12px;border:none;border-radius:12px;background:transparent;color:var(--text);font-size:24px;font-weight:800;line-height:1.3;letter-spacing:-.6px;text-align:left;cursor:pointer}
+.date-jump:active{opacity:.72}
+.date-title{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.date-open{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:36px;height:36px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--muted);box-shadow:0 1px 3px rgba(20,25,50,.04)}
+.date-open svg{display:block;width:18px;height:18px}
+
+/* 待办 */
+.todo-head{padding:3px 0}
+.todo-body{margin-top:9px}
+.todo-item{display:flex;align-items:flex-start;gap:8px;margin-bottom:6px;padding:10px 10px;border:1px solid transparent;border-radius:14px;background:var(--chk-bg)}
+.todo-check{display:flex;align-items:center;justify-content:center;flex-shrink:0;width:22px;height:22px;margin:1px 0 0;padding:0;border:2px solid var(--brand);border-radius:50%;background:var(--input-bg);color:var(--brand);font-size:13px;font-weight:700;line-height:1;cursor:pointer}
+.todo-check:active{background:var(--brand-soft)}
+.todo-item.overdue .todo-check{border-color:var(--danger);color:var(--danger)}
+.todo-main{flex:1;min-width:0}
+.todo-name{font-size:14px;font-weight:700;line-height:1.45;overflow-wrap:anywhere}
+.todo-item.overdue .todo-name{color:var(--red-text)}
+.todo-meta{margin-top:2px;color:var(--muted);font-size:11px;line-height:1.45}
+.todo-meta.near{color:var(--warn-text);font-weight:600}
+.todo-meta.overdue{color:var(--red-text);font-weight:700}
+.todo-note{margin-top:4px;color:var(--muted);font-size:11px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.todo-done-label{margin:12px 1px 5px;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.2px}
+.todo-done-item{display:flex;align-items:center;gap:6px;margin-top:5px;padding:7px 9px;border-radius:12px;background:var(--chk-bg);font-size:12px}
+.todo-done-name{flex:1;min-width:0;color:var(--muted);text-decoration:line-through;overflow-wrap:anywhere}
+.todo-done-meta{flex-shrink:0;color:var(--muted);font-size:10px;white-space:nowrap}
+
+/* 周期任务 */
+.cycle-item{display:flex;align-items:center;gap:6px;margin-bottom:6px;padding:9px 10px;border:1px solid transparent;border-radius:14px;background:var(--chk-bg);transition:background .15s,border-color .15s}
+.cycle-main{display:flex;align-items:center;gap:8px;flex:1;min-width:0;cursor:pointer}
+.cycle-name{display:flex;align-items:center;gap:7px;flex-shrink:1;min-width:0;max-width:46%;font-size:14px;font-weight:700;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cycle-name .item-dot,.daily-name .item-dot,.dg-name .item-dot{display:inline-block;flex-shrink:0;width:7px;height:7px;border-radius:50%}
+.cycle-status{flex:1;min-width:0;margin-top:0;color:var(--muted);font-size:12px;line-height:1.4;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cycle-item.due{background:var(--brand-soft);border-color:transparent}
+.cycle-item.due .cycle-status{color:var(--brand);font-weight:700}
+.cycle-item.overdue{background:var(--red-bg);border-color:var(--red-border)}
+.cycle-item.overdue .cycle-status{color:var(--red-text);font-weight:700}
+.cycle-item.cycle-not-due{opacity:.52}
+.sort-move{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:28px;height:28px;padding:0;border:1px solid var(--line);border-radius:9px;background:var(--input-bg);color:var(--muted);font-size:13px;cursor:pointer}
+.sort-move:disabled{opacity:.25}
+.cycle-edit{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:28px;height:28px;padding:0;border:none;border-radius:9px;background:transparent;color:var(--muted);font-size:18px;font-weight:700;line-height:1;cursor:pointer}
+.cycle-edit:active{background:var(--line)}
+
+/* 饮水、排便、睡眠 */
+.water-card{overflow:hidden;border-color:transparent;background:linear-gradient(145deg,var(--sky-soft) 0%,var(--card) 58%)}
+.water-card .btnrow{flex-wrap:nowrap;gap:7px}
+.water-card .btnrow .btn{min-width:0;padding:10px 4px;border-radius:14px;font-size:13px;font-weight:800}
+.water-card .btnrow .btn small{font-size:10px;font-weight:700;opacity:.62;margin-left:1px}
+.water-chip{background:var(--sky-soft);color:var(--sky);font-weight:700}
+.record-chips{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:10px}
+.record-chip{display:inline-flex;align-items:center;gap:3px;max-width:100%;min-height:30px;padding:2px 3px 2px 11px;border:1px solid transparent;border-radius:999px;background:var(--chk-bg);color:var(--text);font-size:12px;font-weight:600;line-height:1.45;vertical-align:middle}
+.record-chip .chip-note{max-width:126px;padding-left:5px;border-left:1px solid rgba(120,130,160,.22);font-size:11px;font-weight:500;opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip-x{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:22px;height:22px;padding:0;border:none;border-radius:50%;background:rgba(120,130,170,.12);color:var(--muted);font:inherit;font-size:16px;line-height:1;cursor:pointer}
+.chip-x:active{opacity:.7}
+.poop-chip{font-weight:700}
+.poop-chip.poop-dry{background:#f8eadc;color:#7a4d2e}
+.poop-chip.poop-normal{background:#e7f5eb;color:#2d7751}
+.poop-chip.poop-soft{background:#e5f4f1;color:#22706c}
+.poop-chip.poop-loose{background:#fff1dc;color:#8a561d}
+.poop-chip.poop-diarrhea{background:#ffe8e4;color:#a13d32}
+.poop-card .btn.primary{margin-top:2px}
+.poop-3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:2px}
+.poop-mini{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;min-height:58px;padding:10px 12px;border-radius:14px;background:var(--chk-bg)}
+.poop-mini .k{display:block;margin-bottom:0;color:var(--muted);font-size:11px;font-weight:600;line-height:1.3}
+.poop-mini b{font-size:15px;font-weight:800;line-height:1.25}
+.poop-mini-dry{background:#fbf1e7}
+.poop-mini-dry .k,.poop-mini-dry b{color:#7d5234}
+.poop-mini-normal{background:#e9f6ec}
+.poop-mini-normal .k,.poop-mini-normal b{color:#2e7652}
+.poop-mini-loose{background:#fff1dd}
+.poop-mini-loose .k,.poop-mini-loose b{color:#8a561d}
+.poop-total{color:var(--muted);font-size:12px;font-weight:600;line-height:1;white-space:nowrap}
+.poop-total b{margin:0 1px;color:var(--brand);font-size:19px;font-weight:800;line-height:1;vertical-align:-1px}
+.poop-total .den{color:var(--muted);font-size:12px;font-weight:600}
+.sleep-card{overflow:hidden;border-color:transparent;background:linear-gradient(145deg,var(--violet-soft) 0%,var(--card) 58%)}
+.sleep-box{display:flex;align-items:stretch;gap:10px}
+.sleep-left{display:flex;flex:1;flex-direction:column;justify-content:center;min-width:0}
+.sleep-row{display:flex;align-items:center;gap:6px;margin-bottom:7px}
+.sleep-row:last-child{margin-bottom:0}
+.sleep-row label{width:42px;flex-shrink:0;color:var(--text-2);font-size:14px;font-weight:700}
+.t-in{width:52px;height:36px;padding:0 4px;border:1px solid var(--line);border-radius:11px;background:var(--input-bg);color:var(--text);font-size:16px;font-weight:800;text-align:center;outline:none}
+.t-in:focus{border-color:var(--brand);background:var(--input-focus);box-shadow:0 0 0 3px var(--focus-ring)}
+.t-sep{margin:0 -1px;color:var(--faint);font-weight:800}
+.sleep-right{display:flex;align-items:center;justify-content:center;align-self:stretch;flex-shrink:0;width:98px;min-height:0;color:var(--brand);font-size:17px;font-weight:800;line-height:1.3;text-align:center}
+.sleep-stats{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px;color:var(--muted);font-size:11px;font-weight:600;line-height:1.5}
+.sleep-stats span{white-space:nowrap}
+.sleep-ach{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;background:var(--brand-soft);color:var(--brand);font-weight:700}
+canvas{display:block;width:100%}
+
+/* 日常打卡 */
+.daily-tools{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:6px;margin-top:9px;margin-bottom:7px}
+.daily-body .daily-row:first-of-type{margin-top:3px}
+.daily-row{display:flex;align-items:center;gap:5px;margin-bottom:5px;padding:8px 9px;border:1px solid transparent;border-radius:14px;background:var(--chk-bg);transition:background .15s,border-color .15s}
+.daily-row.done{background:var(--done-bg);border-color:var(--done-border)}
+.daily-name{display:flex;align-items:center;gap:7px;flex:1;min-width:0;max-width:none;flex-shrink:1;color:var(--text);font-size:14px;font-weight:700;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.daily-count{flex-shrink:0;width:48px;height:30px;padding:0 3px;border:1px solid var(--line);border-radius:9px;background:var(--input-bg);color:var(--text);font-size:13px;font-weight:700;text-align:center;outline:none;-moz-appearance:textfield;appearance:textfield}
+.daily-count::-webkit-inner-spin-button,.daily-count::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.daily-count:focus{border-color:var(--brand);background:var(--input-focus);box-shadow:0 0 0 3px var(--focus-ring)}
+.daily-unit{flex-shrink:0;max-width:45px;margin-right:0;color:var(--muted);font-size:11px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.note-dot{position:relative;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:28px;height:28px;padding:0;border:none;border-radius:8px;background:transparent;color:var(--muted);cursor:pointer}
+.note-dot svg{display:block;width:17px;height:17px}
+.note-dot.has-note::after{content:"";position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 2px var(--done-bg)}
+.diary-list{display:flex;flex-direction:column;gap:6px;margin:4px 0 9px}
+.diary-item{padding:9px 11px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text-2);font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+.diary-item b{color:var(--brand-deep);font-weight:700}
+.gratitude-card{border-color:transparent;background:linear-gradient(145deg,var(--green-soft) 0%,var(--card) 58%)}
+.gratitude-card .muted{color:var(--muted)}
+.gratitude-card .input{background:var(--card)}
+
+/* 月经、吃药、看病 */
+.period-card{padding:12px 14px}
+.period-single{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;-webkit-user-select:none;user-select:none;transition:background .15s,border-color .15s}
+.period-single.checked{background:var(--period-bg);border-color:var(--period-border)}
+.period-single .period-title{display:flex;align-items:center;gap:9px;flex-shrink:0;color:var(--text);font-size:15px;font-weight:800;line-height:1.3;white-space:nowrap}
+.period-single .period-elapsed{flex:1;min-width:0;color:var(--muted);font-size:12px;line-height:1.45;text-align:right}
+.period-single .period-elapsed b{color:var(--period-text);font-weight:800}
+.period-tick{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:24px;height:24px;border-radius:50%;background:var(--period-strong);color:#ffffff;font-size:14px;font-weight:800}
+.period-tick svg{display:block;width:13px;height:13px}
+.med-card{margin-bottom:12px}
+.med-row{margin-bottom:8px;padding:11px;border:1px solid transparent;border-radius:16px;background:var(--chk-bg)}
+.med-top{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.med-name{flex:1;min-width:80px;color:var(--text);font-size:14px;font-weight:800}
+.med-row-actions{display:flex;align-items:center;flex-shrink:0;gap:4px}
+.med-row-actions .btn.sm{padding:4px 8px;border-radius:8px;background:var(--card);box-shadow:0 1px 2px rgba(20,25,50,.04);font-size:11px}
+.med-times{display:flex;gap:6px;margin-bottom:8px}
+.med-time-btn{flex:1;min-height:34px;padding:7px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--muted);font-size:13px;font-weight:700;cursor:pointer;transition:background .15s,color .15s,border-color .15s,transform .12s}
+.med-time-btn:active{transform:scale(.97)}
+.med-time-btn.on{background:var(--brand);border-color:var(--brand);color:var(--on-brand);font-weight:800;box-shadow:0 4px 10px rgba(82,97,232,.18)}
+.med-row .input{margin:0;padding:8px 10px;border-radius:10px;background:var(--card);font-size:12px}
+.med-del{color:var(--danger)}
+.med-body{margin-top:8px}
+.med-archived-row{display:flex;align-items:center;gap:6px;margin-top:5px;padding:7px 9px;border-radius:12px;background:var(--chk-bg)}
+.med-archived-name{flex:1;min-width:0;color:var(--text-2);font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.doc-item{position:relative;margin-bottom:8px;padding:10px 30px 10px 12px;border-radius:14px;background:var(--chk-bg);color:var(--text-2);font-size:12px;line-height:1.72;overflow-wrap:anywhere}
+.doc-item b{color:var(--text);font-weight:700}
+.del{position:absolute;top:7px;right:7px;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;margin:0;padding:0;border:none;border-radius:50%;background:transparent;color:var(--muted);font-size:17px;line-height:1;cursor:pointer}
+.del:active{background:var(--line)}
+
+/* 物品有效期 */
+.expiry-head-meta{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:5px;margin-left:auto}
+.expiry-count{color:var(--muted);font-size:11px;white-space:nowrap}
+.expiry-tag{padding:2px 7px;border:1px solid transparent;border-radius:999px;font-size:10px;font-weight:700;line-height:1.5;white-space:nowrap}
+.expiry-tag.near{background:var(--warn-bg);color:var(--warn-text);border-color:var(--warn-border)}
+.expiry-tag.expired{background:var(--red-bg);color:var(--red-text);border-color:var(--red-border)}
+.expiry-body{margin-top:10px}
+.expiry-item{margin-bottom:6px;overflow:hidden;border:1px solid transparent;border-radius:14px;background:var(--chk-bg)}
+.expiry-row{display:flex;align-items:center;gap:6px;width:100%;padding:10px;border:none;background:transparent;color:inherit;font:inherit;text-align:left;cursor:default}
+.expiry-name{flex:1;min-width:0;color:var(--text);font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.expiry-days{font-size:11px;font-weight:700;line-height:1.4;white-space:nowrap}
+.expiry-days.normal{color:var(--muted);font-weight:600}
+.expiry-days.near{color:var(--warn-text)}
+.expiry-days.expired{color:var(--red-text)}
+.expiry-note-btn{position:relative;flex-shrink:0;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--muted);font-size:11px;line-height:1.2;cursor:pointer}
+.expiry-note-btn.has-note::after{content:"";position:absolute;top:-2px;right:-2px;width:6px;height:6px;border-radius:50%;background:var(--orange)}
+.expiry-more{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:24px;height:26px;padding:0;border:none;border-radius:8px;background:transparent;color:var(--muted);font-size:16px;cursor:pointer}
+.expiry-detail{padding:0 10px 10px}
+.expiry-actions{display:flex;flex-wrap:wrap;gap:6px}
+.expiry-actions .btn{padding:6px 10px;border:1px solid var(--line);background:var(--card);font-size:12px}
+.expiry-actions .btn.danger{color:var(--danger);border-color:var(--danger-line);background:var(--danger-soft)}
+.expiry-history{margin-top:6px}
+.expiry-history-row{display:flex;align-items:center;gap:8px;margin-bottom:5px;padding:8px 9px;border-radius:12px;background:var(--chk-bg)}
+.expiry-history-info{flex:1;min-width:0;font-size:12px}
+.expiry-history-name{color:var(--text);font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.expiry-history-meta{color:var(--muted);font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+
+/* 日期弹层与月历 */
+.cal{font-size:11px}
+.cal-head{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px}
+.cal-head span{padding:2px 0;color:var(--faint);font-size:11px;font-weight:600;text-align:center}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-cell{display:flex;flex-direction:column;min-width:0;min-height:52px;padding:5px 4px;overflow:hidden;border:1px solid transparent;border-radius:12px;background:var(--chk-bg);font-size:9px;line-height:1.3;cursor:pointer}
+.cal-cell.empty{background:transparent;cursor:default}
+.cal-cell.today{border-color:var(--brand);background:var(--brand-soft)}
+.cal-date{display:flex;align-items:center;justify-content:space-between;gap:3px;margin-bottom:2px;color:var(--text-2);font-size:10.5px;font-weight:700;line-height:1.4;white-space:nowrap}
+.cal-daynum{font-weight:800}
+.cal-poop-dots{display:inline-flex;align-items:center;gap:1px;margin-left:auto;vertical-align:middle}
+.cal-poop-dot{display:inline-block;width:5px;height:5px;border-radius:50%}
+.cal-item{display:inline-block;align-self:flex-start;max-width:100%;margin:1px 0;padding:0 4px;overflow:hidden;border-left:2px solid var(--item-color,var(--brand));border-radius:4px;background:var(--brand-soft);background:color-mix(in srgb,var(--item-color,var(--brand)) 20%,transparent);color:var(--text-2);font-size:8.5px;font-weight:700;line-height:1.55;text-overflow:ellipsis;white-space:nowrap}
+.cal-marks{display:flex;align-items:center;gap:2px;margin-top:auto;padding-top:2px;font-size:9px;line-height:1;white-space:nowrap}
+.cal-mark{display:inline-flex;align-items:center;justify-content:center;min-width:14px;height:14px;padding:0 2px;border-radius:5px;background:var(--red-soft);color:var(--red);font-size:8px;font-weight:700;line-height:1}
+.cal-mark.doc{background:var(--orange-soft);color:var(--orange)}
+.cal-mark.cal-diary{background:var(--green-soft);color:var(--green)}
+.cal-cell.period{background:var(--period-cell)}
+.cal-cell.period .cal-daynum{color:var(--period-text);font-weight:800}
+.cal-cell.today.period{border-color:var(--brand)}
+
+/* 总结页 */
+.month-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;padding:8px 9px 8px 14px;border:1px solid var(--card-border);border-radius:16px;background:var(--card);box-shadow:var(--shadow)}
+.month-label{display:inline-flex;align-items:center;gap:7px;flex-shrink:0;color:var(--muted);font-size:12px;font-weight:600;white-space:nowrap}
+.month-label svg{display:block;width:16px;height:16px;color:var(--brand)}
+.month-input{width:auto;max-width:165px;margin:0;padding:7px 9px;border:1px solid transparent;border-radius:10px;background:var(--chk-bg);color:var(--text);font-size:13px;font-weight:700;line-height:1.3;outline:none}
+.month-input:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--focus-ring)}
+.summary-cal-card .cal{gap:0}
+.summary-sleep .card-head{margin-bottom:4px}
+.poop-total{color:var(--muted)}
+.dg-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.dg-row:last-child{margin-bottom:0}
+.dg-name{display:inline-flex;align-items:center;gap:5px;flex:0 0 58px;width:58px;min-width:0;overflow:hidden;color:var(--text);font-size:12px;font-weight:700;line-height:1.3;text-overflow:ellipsis;white-space:nowrap}
+.dg-bars{display:flex;flex:1;align-items:stretch;gap:3px;min-width:0;height:22px}
+.dg-bar{display:block;flex:1;height:100%;min-width:2px;border-radius:5px;background:var(--chk-bg)}
+.dg-bar.future{background:var(--line);opacity:.38}
+.dg-stat{flex-shrink:0;min-width:48px;color:var(--muted);font-size:11px;font-weight:600;line-height:1;letter-spacing:0;text-align:right;white-space:nowrap}
+.dg-stat b{margin-right:0;color:var(--brand);font-size:12px;font-weight:800}
+.backup-status{margin-top:10px;color:var(--muted);font-size:12px;line-height:1.6}
+.backup-status.warn{color:var(--warn-text);font-weight:600}
+.backup-card .btn.soft{padding:10px 12px}
+.compact-row{display:flex;flex-wrap:wrap;gap:6px}
+.compact-pill{display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:10px;background:var(--chk-bg);font-size:12px}
+.compact-pill b{font-size:12px;font-weight:700}
+
+/* 提醒条：依旧吸顶，但改成圆角卡片 */
+.top-notices{position:sticky;top:0;z-index:90;max-width:520px;margin:0 auto;padding:8px 16px 0;background:var(--bg)}
+.backfill-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;padding:10px 12px;border:1px solid var(--warn-border);border-radius:16px;background:var(--warn-bg);color:var(--warn-text);font-size:12px;font-weight:700;line-height:1.5;box-shadow:0 3px 10px rgba(160,110,40,.06)}
+.backfill-bar button{flex-shrink:0;padding:5px 11px;border:none;border-radius:999px;background:var(--brand);color:var(--on-brand);font-size:11px;font-weight:800;cursor:pointer}
+.expired-top{margin-bottom:8px;padding:7px 10px;border:1px solid var(--red-border);border-radius:16px;background:var(--red-bg);color:var(--red-text)}
+.expired-top-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:3px 2px;font-size:12px;font-weight:700;line-height:1.5}
+.expired-top-row>span:first-child{display:flex;align-items:center;flex-wrap:wrap;gap:5px;min-width:0;overflow-wrap:anywhere}
+.expired-top-row .alert-dot{display:inline-block;flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--danger)}
+.process-btn{flex-shrink:0;padding:5px 11px;border:none;border-radius:999px;background:var(--danger);color:var(--on-danger);font-size:11px;font-weight:800;line-height:1.4;cursor:pointer}
+.near-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:8px;padding:10px 10px 10px 12px;border:1px solid var(--warn-border);border-radius:16px;background:var(--warn-bg);color:var(--warn-text);font-size:12px;font-weight:600;line-height:1.6}
+.near-top-text{flex:1;min-width:0;overflow-wrap:anywhere}
+.near-top-lines{display:flex;flex-direction:column;gap:4px}
+.near-line{display:block;line-height:1.65}
+.near-piece{display:inline;white-space:normal}
+.notice-kind{display:inline-block;margin-right:5px;padding:1px 6px;border-radius:6px;background:rgba(148,96,30,.11);color:var(--warn-text);font-size:10px;font-weight:800;line-height:1.5;vertical-align:1px;white-space:nowrap}
+.notice-x{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:26px;height:26px;padding:0;border:none;border-radius:50%;background:rgba(148,96,30,.08);color:inherit;font-size:18px;line-height:1;cursor:pointer}
+.period-top{display:flex;align-items:center;gap:6px;margin-bottom:8px;padding:9px 12px;border:1px solid var(--period-border);border-radius:16px;background:var(--period-bg);color:var(--period-text);font-size:12px;font-weight:700;line-height:1.5}
+.period-top svg{display:block;flex-shrink:0;width:15px;height:15px}
+.period-top b{margin:0 1px;color:var(--period-strong);font-size:14px;font-weight:800}
+
+/* 底部悬浮导航 */
+.navbar{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));z-index:50;display:flex;align-items:center;gap:4px;width:min(calc(100% - 24px),488px);margin:0;padding:6px;border:1px solid var(--card-border);border-radius:28px;background:var(--card);box-shadow:var(--shadow-nav);transform:translateX(-50%)}
+.navbar button{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:7px 4px 6px;border:none;border-radius:21px;background:transparent;color:var(--muted);font-size:11px;font-weight:600;line-height:1.3;cursor:pointer;transition:background .15s,color .15s}
+.navbar button svg{display:block;width:21px;height:21px}
+.navbar button.active{background:var(--brand-soft);color:var(--brand);font-weight:800}
+.navbar button:active{opacity:.7}
+
+/* 弹层与轻提示 */
+.modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(15,19,35,.48);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.modal-box{width:100%;max-width:380px;max-height:86vh;overflow:auto;padding:20px;border:1px solid var(--card-border);border-radius:24px;background:var(--card);box-shadow:0 24px 60px rgba(15,20,45,.25)}
+.modal-title{margin-bottom:12px;color:var(--text);font-size:18px;font-weight:800;letter-spacing:-.2px;line-height:1.4}
+.modal-msg{color:var(--muted);font-size:13px;line-height:1.65}
+.modal-actions{display:flex;gap:8px;margin-top:14px}
+.modal-actions .btn{flex:1;min-height:40px;padding:9px 10px;text-align:center}
+.modal-box label.muted{display:block;margin:3px 2px 5px;color:var(--muted);font-size:11px;font-weight:700}
+.cal-modal .cal{margin-top:6px}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));z-index:200;padding:9px 16px;border-radius:999px;background:var(--toast-bg);color:var(--toast-text);font-size:12px;font-weight:600;line-height:1.4;white-space:nowrap;pointer-events:none;opacity:0;transform:translateX(-50%);transition:opacity .2s;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.toast.show{opacity:1}
+
+/* 补记模式：暖色纸张感，仅换色，不改布局 */
+body.backfill-mode{
+  --bg:#f8f4ed;
+  --bg-top:#ffe8c9;
+  --card:#fffdf9;
+  --card-border:#f0e6d7;
+  --text:#2c241c;
+  --text-2:#554433;
+  --muted:#8c7a68;
+  --faint:#b2a18f;
+  --line:#eee2d2;
+  --line-strong:#e2d3bf;
+  --brand:#c1792d;
+  --brand-deep:#965a1d;
+  --brand-soft:#fbeedc;
+  --on-brand:#ffffff;
+  --focus-ring:rgba(193,121,45,.16);
+  --chip-active-bg:#2c241c;
+  --chip-active-text:#fffdf9;
+  --chk-bg:#f7efe3;
+  --input-bg:#fbf5ec;
+  --input-focus:#fffdf9;
+  --indigo:#c1792d;
+  --indigo-soft:#fbeedc;
+  --sky:#b27738;
+  --sky-soft:#f7e8d3;
+  --quote-bg-1:#fbedd9;
+  --quote-bg-2:#fff8ef;
+  --quote-border:#f2ddc1;
+  --quote-mark:rgba(193,121,45,.10);
+  --shadow:0 8px 28px rgba(104,75,35,.06),0 1px 2px rgba(104,75,35,.03);
+  --shadow-nav:0 12px 34px rgba(104,75,35,.16),0 1px 2px rgba(104,75,35,.05);
+}
+@media (prefers-color-scheme:dark){
+  body.backfill-mode{
+    --bg:#181410;
+    --bg-top:#2b2118;
+    --card:#221d18;
+    --card-border:#352b22;
+    --text:#f4ebe0;
+    --text-2:#cfc0af;
+    --muted:#ad9b86;
+    --faint:#80705f;
+    --line:#3f3328;
+    --line-strong:#514232;
+    --brand:#e7b27c;
+    --brand-deep:#f2c99a;
+    --brand-soft:#3b2d20;
+    --on-brand:#1b140e;
+    --focus-ring:rgba(231,178,124,.2);
+    --chip-active-bg:#f4ebe0;
+    --chip-active-text:#1b140e;
+    --chk-bg:#2e261f;
+    --input-bg:#2b241e;
+    --input-focus:#262019;
+    --indigo:#e7b27c;
+    --indigo-soft:#3b2d20;
+    --sky:#efb778;
+    --sky-soft:#3a2d20;
+    --quote-bg-1:#382b20;
+    --quote-bg-2:#241e19;
+    --quote-border:#49382a;
+    --quote-mark:rgba(231,178,124,.09);
+    --shadow:0 10px 30px rgba(0,0,0,.34),0 1px 2px rgba(0,0,0,.25);
+    --shadow-nav:0 14px 36px rgba(0,0,0,.52),0 1px 2px rgba(0,0,0,.25);
+  }
+}
+
+/* 小屏收窄，避免控件挤出手机宽度 */
+@media (max-width:360px){
+  .wrap{padding:12px 12px 22px;min-width:0}
+  .topbar{padding:4px 1px 12px}
+  .brand-name{font-size:20px}
+  .brand-mark{width:32px;height:32px;border-radius:11px}
+  .local-chip{padding:5px 9px;font-size:10px}
+  .card{padding:14px;border-radius:22px}
+  .card-head h2,.fold-title{font-size:15px}
+  .ic{width:30px;height:30px;border-radius:10px}
+  .ic svg{width:17px;height:17px}
+  .date-jump{padding:13px 2px 10px;font-size:22px}
+  .tip-card.daily-quote{padding:17px 17px 19px;border-radius:24px}
+  .tip-card.daily-quote .quote-text{font-size:15px}
+  .top-notices{padding:8px 12px 0}
+  .dg-row{gap:6px}
+  .dg-name{flex-basis:52px;width:52px}
+  .dg-stat{min-width:44px}
+  .sleep-right{width:84px;font-size:15px}
+  .poop-3{gap:6px}
+  .poop-mini{padding:9px 8px}
+  .poop-mini b{font-size:14px}
+  .navbar{width:calc(100% - 20px)}
+  .cal-grid,.cal-head{gap:3px}
+  .cal-cell{padding:5px 3px;min-height:49px}
+  /* 320px 小屏：物品有效期的标题和到期标签保持在同一行 */
+  .expiry-card .fold-head{gap:6px}
+  .expiry-card .fold-title{gap:6px;flex-wrap:nowrap;white-space:nowrap}
+  .expiry-head-meta{gap:3px}
+  .expiry-count{font-size:10px}
+  .expiry-tag{padding:1px 5px;font-size:9px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important}
+}
+
+/* 新增/编辑周期任务里的“一直显示”开关 */
+.chk-line{display:flex;align-items:center;gap:8px;margin:12px 2px 0;color:var(--text-2);font-size:13px;font-weight:600;line-height:1.5;cursor:pointer}
+.chk-line input{flex-shrink:0;width:17px;height:17px;margin:0;accent-color:var(--brand)}
+
+/* 暗色下也给排便状态保留柔和的语义色 */
+@media (prefers-color-scheme:dark){
+  .poop-chip.poop-dry{background:#3a2c21;color:#efc2a1}
+  .poop-chip.poop-normal{background:#20392b;color:#9ed8b5}
+  .poop-chip.poop-soft{background:#1d3734;color:#91d3cc}
+  .poop-chip.poop-loose{background:#3b3021;color:#f0c38a}
+  .poop-chip.poop-diarrhea{background:#402524;color:#f2a69d}
+  .poop-mini-dry{background:#34261e}
+  .poop-mini-dry .k,.poop-mini-dry b{color:#edc0a0}
+  .poop-mini-normal{background:#1f392b}
+  .poop-mini-normal .k,.poop-mini-normal b{color:#9ed7b5}
+  .poop-mini-loose{background:#3a2d1e}
+  .poop-mini-loose .k,.poop-mini-loose b{color:#efc188}
+}
+
+/* ───────── V5.8：紧凑改版与心情打卡 ───────── */
+:root{
+  --mood-happy:#D9535C;
+  --mood-calm:#2C9A7D;
+  --mood-normal:#3B8ED0;
+  --mood-low:#7F8798;
+  --mood-sad:#3C5A82;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --mood-happy:#FF8C92;
+    --mood-calm:#66D1B2;
+    --mood-normal:#7FC2F3;
+    --mood-low:#AAB1BF;
+    --mood-sad:#91B3E3;
+  }
+}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom));font-size:13px}
+.wrap{max-width:480px;padding:9px 13px 18px}
+.topbar{display:none!important}
+.card{margin-bottom:8px;padding:12px;border-radius:18px}
+.card-head{min-height:26px;margin-bottom:8px;gap:6px}
+.card-head h2{font-size:14.5px;gap:7px;letter-spacing:-.15px}
+.ic{width:27px;height:27px;border-radius:9px}
+.ic svg{width:15px;height:15px}
+.ic-mood{background:var(--rose-soft);color:var(--rose)}
+.fold-head{min-height:28px;padding:1px 0;gap:6px}
+.fold-title{font-size:14.5px;gap:7px}
+.fold-count{padding:3px 7px;font-size:10px}
+.fold-arrow{width:22px;height:22px}
+.fold-arrow svg{width:12px;height:12px}
+.head-note{font-size:11px}
+.big{font-size:12px}
+.big b{font-size:17px}
+.muted{font-size:11px}
+.small{font-size:10px}
+.empty{padding:10px 6px;font-size:11px}
+.page-heading{padding:2px 2px 10px}
+.page-heading .eyebrow{margin-bottom:2px;font-size:11px}
+.page-heading h1{font-size:23px;letter-spacing:-.6px}
+.page-heading .page-sub{margin-top:3px;font-size:11.5px;line-height:1.45}
+.btn{gap:4px;padding:6px 10px;border-radius:10px;font-size:12px}
+.btn svg{width:13px;height:13px}
+.btn.primary{margin-top:7px;padding:8px 11px;border-radius:11px;font-size:12.5px;box-shadow:0 5px 13px rgba(82,97,232,.17)}
+.btn.sm{padding:5px 8px;border-radius:9px;font-size:11px}
+.btn.danger-btn{margin-top:8px;padding:8px 10px}
+.input{margin-bottom:6px;padding:8px 10px;border-radius:10px;font-size:12.5px}
+textarea.input{min-height:52px}
+input[type="date"].input,input[type="month"].input{min-height:34px}
+.chips{gap:4px;margin-bottom:6px}
+.chips-label{min-width:22px;font-size:10.5px}
+.chip{padding:5px 9px;font-size:11.5px}
+
+/* 待办与周期任务 */
+.todo-body{margin-top:7px}
+.todo-item{gap:6px;margin-bottom:5px;padding:8px;border-radius:11px}
+.todo-check{width:20px;height:20px;font-size:12px}
+.todo-name{font-size:13px}
+.todo-meta,.todo-note{font-size:10.5px}
+.todo-done-label{margin:8px 1px 4px;font-size:10px}
+.todo-done-item{gap:5px;margin-top:4px;padding:6px 7px;border-radius:10px;font-size:11px}
+.todo-done-meta{font-size:9.5px}
+.cycle-item{gap:5px;margin-bottom:5px;padding:7px 8px;border-radius:11px}
+.cycle-main{gap:6px}
+.cycle-name{gap:6px;font-size:13px}
+.cycle-status{font-size:11px}
+.cycle-edit,.sort-move{width:24px;height:24px;border-radius:8px}
+.cycle-edit{font-size:16px}
+.sort-move{font-size:12px}
+.cycle-name .item-dot,.daily-name .item-dot,.dg-name .item-dot{width:6px;height:6px}
+
+/* 每日一句、版本标号与日期翻页 */
+.tip-card.daily-quote{margin:0 0 2px;padding:11px 13px 17px;border-radius:18px}
+.tip-card.daily-quote::after{right:12px;bottom:-20px;font-size:86px}
+.tip-card.daily-quote .tip-label{margin-bottom:4px;padding-right:72px;font-size:10px;letter-spacing:1.4px}
+.tip-card.daily-quote .tip-label::before{width:5px;height:5px;margin-right:5px}
+.tip-card.daily-quote .quote-text{max-width:calc(100% - 12px);font-size:13.5px;line-height:1.55;letter-spacing:0}
+.tip-next{top:8px;right:9px;gap:3px;padding:4px 7px 4px 9px;font-size:10px}
+.tip-next svg{width:11px;height:11px}
+.app-ver{position:absolute;right:13px;bottom:5px;z-index:2;color:var(--muted);font-size:9.5px;font-weight:600;line-height:1.2;letter-spacing:.3px;opacity:.72;pointer-events:none;user-select:none}
+.date-row{display:flex;align-items:center;gap:4px;margin:2px 0 4px;padding:2px 0}
+.date-step{display:inline-flex;align-items:center;justify-content:center;flex:0 0 30px;width:30px;height:32px;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--muted);cursor:pointer;box-shadow:0 1px 2px rgba(20,25,50,.03)}
+.date-step svg{display:block;width:15px;height:15px}
+.date-step:active{opacity:.72;transform:scale(.96)}
+.date-jump{flex:1;min-width:0;width:auto;margin:0;padding:5px 2px 5px 4px;gap:6px;font-size:20px;letter-spacing:-.4px;line-height:1.3}
+.date-open{width:30px;height:30px;border-radius:10px}
+.date-open svg{width:15px;height:15px}
+
+/* 饮水、排便与睡眠 */
+.water-card .btnrow{gap:5px}
+.water-card .btnrow .btn{padding:7px 4px;border-radius:11px;font-size:12px}
+.water-card .btnrow .btn small{font-size:9.5px}
+.record-chips{gap:5px;margin-top:7px}
+.record-chip{min-height:25px;gap:2px;padding:1px 2px 1px 9px;font-size:11px}
+.record-chip .chip-note{max-width:112px;padding-left:4px;font-size:10.5px}
+.chip-x{width:19px;height:19px;font-size:14px}
+.poop-choice-row{flex-wrap:nowrap;gap:4px;margin-bottom:6px}
+.poop-choice-row .chip{padding:5px 8px;font-size:11.5px;white-space:nowrap}
+.poop-add-row{display:flex;align-items:stretch;gap:6px;margin:0}
+.poop-add-row .input{flex:1;min-width:0;margin:0;padding:8px 10px;font-size:12px}
+.poop-add-row .btn.primary{flex:0 0 auto;width:auto;margin:0;padding:8px 11px;border-radius:11px;font-size:12.5px}
+.poop-3{gap:5px;margin-top:2px}
+.poop-mini{min-height:48px;gap:1px;padding:7px 8px;border-radius:11px}
+.poop-mini .k{font-size:10.5px}
+.poop-mini b{font-size:13px}
+.poop-total{font-size:11px}
+.poop-total b{font-size:17px}
+.poop-total .den{font-size:11px}
+.sleep-box{gap:8px}
+.sleep-row{gap:5px;margin-bottom:5px}
+.sleep-row label{width:36px;font-size:12.5px}
+.t-in{width:45px;height:30px;border-radius:9px;font-size:14.5px}
+.sleep-right{width:84px;font-size:14.5px}
+.sleep-stats{gap:4px;font-size:10px}
+.sleep-ach{padding:2px 6px}
+.summary-sleep .card-head{margin-bottom:2px}
+
+/* 日常打卡、月经、吃药、看病、物品有效期 */
+.daily-tools{gap:4px;margin-top:6px;margin-bottom:5px}
+.daily-row{gap:4px;margin-bottom:4px;padding:6px 7px;border-radius:10px}
+.daily-name{font-size:13px;gap:5px}
+.daily-count{width:42px;height:26px;border-radius:8px;font-size:12px}
+.daily-unit{font-size:10px;max-width:42px}
+.note-dot{width:24px;height:24px}
+.note-dot svg{width:15px;height:15px}
+.diary-list{gap:4px;margin:3px 0 6px}
+.diary-item{padding:7px 9px;border-radius:10px;font-size:11px;line-height:1.55}
+.period-card{padding:9px 11px}
+.period-single{gap:6px}
+.period-single .period-title{font-size:13.5px;gap:7px}
+.period-single .period-elapsed{font-size:11px;line-height:1.35}
+.period-tick{width:21px;height:21px}
+.period-tick svg{width:11px;height:11px}
+.med-row{margin-bottom:6px;padding:8px;border-radius:12px}
+.med-top{gap:5px;margin-bottom:6px}
+.med-name{font-size:13px}
+.med-row-actions{gap:3px}
+.med-row-actions .btn.sm{padding:3px 6px;font-size:10.5px}
+.med-times{gap:5px;margin-bottom:6px}
+.med-time-btn{min-height:29px;padding:5px 4px;border-radius:8px;font-size:12px}
+.med-body{margin-top:6px}
+.doc-item{margin-bottom:6px;padding:8px 26px 8px 10px;border-radius:11px;font-size:11px;line-height:1.6}
+.del{top:5px;right:5px;width:22px;height:22px;font-size:15px}
+.compact-row{gap:5px}
+.compact-pill{gap:5px;padding:5px 8px;border-radius:9px;font-size:11px}
+.compact-pill b{font-size:11px}
+.backup-status{margin-top:8px;font-size:11px;line-height:1.5}
+.backup-card .btn.soft{padding:8px 10px}
+.expiry-head-meta{gap:4px}
+.expiry-body{margin-top:7px}
+.expiry-item{margin-bottom:5px;border-radius:11px}
+.expiry-row{gap:5px;padding:7px 8px}
+.expiry-name{font-size:12.5px}
+.expiry-note-btn{padding:3px 6px;font-size:10px}
+.expiry-more{width:22px;height:24px;font-size:15px}
+.expiry-detail{padding:0 8px 8px}
+
+/* 提醒条 */
+.top-notices{max-width:480px;padding:6px 13px 0}
+.backfill-bar{gap:6px;margin-bottom:6px;padding:7px 10px;border-radius:12px;font-size:11px}
+.backfill-bar button{padding:4px 9px;font-size:10.5px}
+.expired-top{margin-bottom:6px;padding:5px 8px;border-radius:12px}
+.expired-top-row{gap:6px;padding:2px;font-size:11px}
+.process-btn{padding:4px 9px;font-size:10.5px}
+.near-top{gap:6px;margin-bottom:6px;padding:7px 8px 7px 10px;border-radius:12px;font-size:11px;line-height:1.5}
+.near-top-lines{gap:2px}
+.near-line{line-height:1.55}
+.notice-kind{margin-right:4px;padding:1px 5px;font-size:9.5px}
+.notice-x{width:23px;height:23px;font-size:16px}
+.period-top{gap:5px;margin-bottom:6px;padding:7px 10px;border-radius:12px;font-size:11px}
+.period-top b{font-size:13px}
+
+/* 月历与总结 */
+.cal{font-size:10px}
+.cal-head{gap:3px;margin-bottom:3px}
+.cal-head span{padding:1px 0;font-size:10px}
+.cal-grid{gap:3px}
+.cal-cell{min-height:42px;padding:3px 2px;border-radius:9px;font-size:8px;line-height:1.25}
+.cal-date{gap:2px;margin-bottom:1px;font-size:9.5px;line-height:1.35}
+.cal-daynum{font-size:10px}
+.cal-poop-dots{gap:1px}
+.cal-poop-dot{width:4px;height:4px}
+.cal-item{
+  display:block;align-self:stretch;max-width:100%;width:auto;margin:0;padding:0;
+  overflow:hidden;border:0;border-radius:0;background:none;
+  color:var(--item-color,var(--brand));color:color-mix(in srgb,var(--item-color,var(--brand)) 68%,var(--text));
+  font-size:8px;font-weight:700;line-height:1.45;letter-spacing:-.15px;text-overflow:ellipsis;white-space:nowrap;
+}
+.cal-marks{gap:2px;padding-top:1px;font-size:8px}
+.cal-mark{min-width:13px;height:13px;padding:0 2px;border-radius:4px;font-size:7.5px}
+.month-bar{gap:6px;margin-bottom:8px;padding:6px 7px 6px 10px;border-radius:14px}
+.month-label{gap:5px;font-size:11px}
+.month-label svg{width:14px;height:14px}
+.month-nav{display:flex;align-items:center;gap:3px;min-width:0}
+.month-step{display:inline-flex;align-items:center;justify-content:center;flex:0 0 25px;width:25px;height:28px;padding:0;border:none;border-radius:8px;background:var(--chk-bg);color:var(--muted);cursor:pointer}
+.month-step:active{opacity:.72;transform:scale(.96)}
+.month-step svg{display:block;width:13px;height:13px}
+.month-input{width:112px;max-width:112px;min-width:0;margin:0;padding:5px 5px;border-radius:8px;font-size:11.5px}
+.dg-row{gap:6px;margin-bottom:5px}
+.dg-name{flex-basis:50px;width:50px;gap:4px;font-size:11.5px}
+.dg-bars{gap:2px;height:18px}
+.dg-bar{border-radius:4px}
+.dg-stat{min-width:44px;font-size:10px}
+.dg-stat b{font-size:11px}
+
+/* 心情打卡（今日）与月总结（心情统计） */
+.gratitude-card .card-head{margin-bottom:5px}
+.mood-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:0 0 7px}
+.mood-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;min-height:48px;padding:4px 2px;border:1px solid transparent;border-radius:12px;background:transparent;color:var(--mood-color);font-size:10.5px;font-weight:700;line-height:1.2;cursor:pointer;transition:background .15s,border-color .15s,transform .12s}
+.mood-btn:active{transform:scale(.96)}
+.mood-art{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px}
+.mood-art svg{display:block;width:25px;height:25px}
+.mood-label{display:block;white-space:nowrap}
+.mood-btn.selected{background:var(--chk-bg);border-color:var(--line-strong)}
+@supports (background:color-mix(in srgb,red 10%,white)){
+  .mood-btn.selected{background:color-mix(in srgb,var(--mood-color) 13%,var(--card));border-color:color-mix(in srgb,var(--mood-color) 52%,transparent);box-shadow:0 2px 7px color-mix(in srgb,var(--mood-color) 14%,transparent)}
+}
+.gratitude-card textarea.input{min-height:46px}
+.mood-summary-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.mood-mini{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;min-width:0;min-height:48px;padding:7px 7px;border-radius:11px;background:var(--chk-bg);color:var(--mood-color);border:1px solid transparent}
+@supports (background:color-mix(in srgb,red 10%,white)){
+  .mood-mini{background:color-mix(in srgb,var(--mood-color) 10%,var(--card));border-color:color-mix(in srgb,var(--mood-color) 17%,transparent)}
+}
+.mood-mini .k{font-size:10.5px;font-weight:600;line-height:1.25;white-space:nowrap}
+.mood-mini b{font-size:13.5px;font-weight:800;line-height:1.25;white-space:nowrap}
+
+/* 底部导航与弹层 */
+.navbar{bottom:calc(7px + env(safe-area-inset-bottom));gap:3px;width:min(calc(100% - 20px),454px);padding:4px;border-radius:22px}
+.navbar button{gap:1px;padding:4px 4px 3px;border-radius:17px;font-size:10px;line-height:1.25}
+.navbar button svg{width:18px;height:18px}
+.toast{bottom:calc(70px + env(safe-area-inset-bottom));padding:7px 13px;font-size:11px}
+.modal-box{padding:16px;border-radius:20px}
+.modal-title{margin-bottom:10px;font-size:16px}
+.modal-msg{font-size:12px}
+.modal-actions{gap:6px;margin-top:11px}
+.modal-actions .btn{min-height:36px;padding:7px 9px}
+.cal-modal .cal{margin-top:4px}
+.chk-line{gap:6px;margin-top:8px;font-size:12px}
+.chk-line input{width:15px;height:15px}
+
+@media (max-width:360px){
+  .wrap{padding:7px 9px 16px}
+  .card{padding:10px;border-radius:16px}
+  .card-head h2,.fold-title{font-size:14px}
+  .top-notices{padding:6px 9px 0}
+  .date-jump{font-size:18px;gap:4px;padding-left:3px}
+  .date-step{flex-basis:27px;width:27px}
+  .date-open{width:28px;height:28px}
+  .month-bar{gap:4px;padding-left:8px}
+  .month-label{gap:3px;font-size:10.5px}
+  .month-label svg{width:13px;height:13px}
+  .month-step{flex-basis:23px;width:23px}
+  .month-input{width:108px;max-width:108px;padding:5px 3px;font-size:11px;letter-spacing:-.2px}
+  .poop-choice-row .chip{padding:5px 7px;font-size:11px}
+  .water-card .btnrow{gap:4px}
+  .water-card .btnrow .btn{padding-left:2px;padding-right:2px;font-size:11.5px}
+  .mood-btn{min-height:45px;font-size:10px}
+  .mood-art{width:24px;height:24px}
+  .mood-art svg{width:23px;height:23px}
+  .mood-mini{padding:6px 5px}
+  .mood-mini .k{font-size:10px}
+  .mood-mini b{font-size:12.5px}
+}
+
+/* ───────── V5.9：小修 ───────── */
+.sleep-card{padding-top:10px;padding-bottom:10px}
+.sleep-card .card-head{margin-bottom:4px}
+.sleep-box{gap:6px;align-items:center}
+.sleep-row{margin-bottom:4px}
+.t-in{height:28px}
+.sleep-right{align-self:center;width:84px;height:auto;min-height:0;font-size:14.5px;line-height:1.2}
+.cal-poop-dots{flex-shrink:0}
+.cal-poop-dot{width:5px;height:5px}
+/* ───────── V5.9.1：有效期提醒、第二张月历、日期语境 ───────── */
+/* 有效期：整卡先看最紧急的一件；每件物品再按自身状态着色 */
+.expiry-card.expiry-near{background:var(--warn-bg);border-color:var(--warn-border)}
+.expiry-card.expiry-expired{background:var(--red-bg);border-color:var(--red-border)}
+.expiry-card.expiry-near .expiry-count{color:var(--warn-text)}
+.expiry-card.expiry-expired .expiry-count{color:var(--red-text)}
+.expiry-item.near{background:var(--warn-bg);border-color:var(--warn-border)}
+.expiry-item.expired{background:var(--red-bg);border-color:var(--red-border)}
+.expiry-item.near .expiry-name,.expiry-item.near .expiry-days{color:var(--warn-text)}
+.expiry-item.expired .expiry-name,.expiry-item.expired .expiry-days{color:var(--red-text)}
+.expiry-item.near .expiry-more,.expiry-item.expired .expiry-more{color:inherit}
+@supports (background:color-mix(in srgb,red 10%,white)){
+  .expiry-item.near{background:color-mix(in srgb,var(--warn-bg) 78%,var(--warn-border));border-color:var(--warn-border)}
+  .expiry-item.expired{background:color-mix(in srgb,var(--red-bg) 78%,var(--red-border));border-color:var(--red-border)}
+}
+
+/* 今日页：饮水的前一天对照、日期语境 */
+.water-prev{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);color:var(--muted);font-size:11px;line-height:1.35}
+.water-prev b{color:var(--sky);font-size:12px;font-weight:800}
+.date-context{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:16px;margin:-1px 2px 5px 38px;color:var(--muted);font-size:10.5px;line-height:1.4}
+.date-week{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.date-today-back{flex-shrink:0;margin:0;padding:2px 8px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--brand);font-family:inherit;font-size:10px;font-weight:700;line-height:1.45;cursor:pointer}
+.date-today-back:active{opacity:.72;transform:scale(.97)}
+
+/* 待办：已完成收进单独折叠 */
+.todo-done-toggle{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;margin:8px 0 3px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:var(--chk-bg);color:var(--muted);font-family:inherit;font-size:10.5px;font-weight:700;line-height:1.4;text-align:left;cursor:pointer}
+.todo-done-toggle:active{opacity:.72}
+.todo-done-toggle .fold-arrow{flex:0 0 20px;width:20px;height:20px}
+.todo-done-toggle .fold-arrow svg{width:11px;height:11px}
+.todo-done-list{margin-top:2px}
+
+/* 总结页：日常打卡 · 心情 · 饮水 第二张月历 */
+.dcal-card .card-head{margin-bottom:5px}
+.dcal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.dcal-cell{display:flex;flex-direction:column;align-items:stretch;gap:1px;min-width:0;min-height:50px;padding:4px 3px 3px;border:1px solid transparent;border-radius:9px;background:var(--chk-bg);color:var(--text-2);font-size:8px;line-height:1.35;cursor:pointer;overflow:hidden}
+.dcal-cell.empty{background:transparent;cursor:default}
+.dcal-cell.has-mood{background:var(--chk-bg);background:color-mix(in srgb,var(--mood-color) 13%,var(--card));border-color:color-mix(in srgb,var(--mood-color) 18%,transparent)}
+.dcal-cell.today{border-color:var(--brand)}
+.dcal-top{display:flex;align-items:center;justify-content:space-between;gap:1px;min-height:15px;margin-bottom:1px}
+.dcal-daynum{font-size:10px;font-weight:800;line-height:1.3;color:var(--text-2)}
+.dcal-face{display:inline-flex;align-items:center;justify-content:center;flex:0 0 15px;width:15px;height:15px;color:var(--mood-color)}
+.dcal-face svg{display:block;width:15px;height:15px;stroke-width:2.1}
+.dcal-water{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:2px;margin-top:2px;color:var(--sky);font-size:8px;font-weight:700;line-height:1.4;letter-spacing:-.1px;white-space:nowrap}
+.dcal-water.empty{color:var(--faint);font-weight:600}
+.dcal-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 10px;margin-top:7px;padding-top:6px;border-top:1px dashed var(--line);color:var(--muted);font-size:10px;font-weight:600;line-height:1.5}
+.dcal-footer b{color:var(--sky);font-weight:800}
+
+@media(max-width:360px){
+  .date-context{margin-left:34px;font-size:10px}
+  .date-today-back{padding:1px 7px;font-size:9.5px}
+  .dcal-grid{gap:2px}
+  .dcal-cell{padding:3px 2px 2px;border-radius:8px}
+  .dcal-daynum{font-size:9.5px}
+  .dcal-face{flex-basis:13px;width:13px;height:13px}
+  .dcal-face svg{width:13px;height:13px}
+  .dcal-water{font-size:7.5px;letter-spacing:-.15px;column-gap:1px}
+  .dcal-footer{gap:2px 6px;font-size:9.5px}
+}
+
+/* ───────── V5.9.2：周览、自动摘要、日常打卡表、本周饮水 ───────── */
+.summary-heading{padding:0 2px 6px}
+.summary-heading h1{font-size:23px;line-height:1.25}
+
+/* 月历里 6px 排便圆点：三颗始终同行，窄屏也不换行 */
+.cal-poop-dot{width:6px;height:6px}
+@media(max-width:360px){
+  .cal-cell{padding-left:1px;padding-right:1px}
+  .cal-date{gap:1px}
+  .cal-poop-dots{gap:1px}
+}
+
+/* 今日页：日期下方的本周七格 */
+.week-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:0 0 6px}
+.week-day{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;margin:0;padding:5px 1px 4px;border:1px solid transparent;border-radius:11px;background:var(--chk-bg);color:var(--text-2);font-family:inherit;line-height:1.15;cursor:pointer;transition:background .15s,color .15s,border-color .15s,transform .12s}
+.week-day:active{transform:scale(.96)}
+.week-wd{display:block;color:var(--muted);font-size:9px;font-weight:600;white-space:nowrap}
+.week-num{display:block;font-size:14px;font-weight:800;line-height:1.25;letter-spacing:-.2px;font-variant-numeric:tabular-nums}
+.week-day.today:not(.active){border-color:var(--brand);color:var(--brand)}
+.week-day.today:not(.active) .week-wd{color:var(--brand)}
+.week-day.active{background:var(--brand);border-color:var(--brand);color:var(--on-brand);box-shadow:0 4px 10px rgba(20,25,50,.13)}
+.week-day.active .week-wd{color:var(--on-brand);opacity:.82}
+@media(max-width:360px){
+  .week-strip{gap:3px}
+  .week-day{padding:4px 1px 3px;border-radius:9px}
+  .week-wd{font-size:8px}
+  .week-num{font-size:13px}
+}
+
+/* 今日页：自动展开的已完成摘要与“查看全部” */
+.daily-summary{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.daily-summary-row{display:flex;align-items:center;flex-wrap:wrap;gap:3px 6px;padding:6px 8px;border-radius:10px;background:var(--chk-bg);font-size:11.5px;line-height:1.4}
+.daily-summary-row.done{background:var(--done-bg)}
+.daily-summary-row .daily-name{flex:1;max-width:none;gap:5px;font-size:12.5px;color:var(--text)}
+.daily-summary-val{flex-shrink:0;color:var(--text-2);font-size:11px;font-weight:800;line-height:1.4;white-space:nowrap}
+.daily-summary-row.done .daily-summary-val{color:var(--done-text)}
+.daily-summary-note{flex:1 0 100%;min-width:0;color:var(--muted);font-size:10.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.view-all-row{display:flex;justify-content:flex-end;margin-top:6px}
+.view-all-row .btn{color:var(--brand-deep);background:var(--brand-soft)}
+.med-summary{margin-top:6px}
+.med-summary-row{margin-bottom:5px;padding:7px 9px;border-radius:11px;background:var(--chk-bg);font-size:12px;line-height:1.45}
+.med-summary-top{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px}
+.med-summary-name{flex:1;min-width:60px;color:var(--text);font-size:12.5px;font-weight:700}
+.med-summary-times{display:flex;align-items:center;gap:4px}
+.med-chip{display:inline-flex;align-items:center;justify-content:center;min-width:22px;padding:2px 6px;border-radius:6px;background:var(--brand-soft);color:var(--brand-deep);font-size:10px;font-weight:800;line-height:1.35}
+.med-summary-note{margin-top:3px;color:var(--muted);font-size:10.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.doc-summary{margin-top:6px}
+.todo-done-list.todo-today-list{margin:0 0 6px}
+.todo-today-item{background:var(--done-bg)}
+.todo-today-item .todo-done-name{color:var(--text-2)}
+.todo-done-label.todo-today-label{color:var(--done-text)}
+
+/* 总结页：日常打卡表（每项一行，31 天同宽对齐） */
+.habit-card .card-head{margin-bottom:4px}
+.habit-legend{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:2px 8px;color:var(--muted);font-size:9.5px;font-weight:600;line-height:1.4}
+.habit-legend span{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.habit-legend i{display:inline-block;width:8px;height:8px;border-radius:2.5px;border:1px solid var(--line-strong);background:var(--card)}
+.habit-legend .hl-done{background:#F7A8B8;border-color:transparent}
+.habit-legend .hl-future{border-style:dashed;opacity:.58}
+.habit-axis{display:grid;gap:1.5px;margin:0 0 2px;color:var(--muted);font-size:8px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums}
+.habit-axis span{min-width:0;text-align:left;white-space:nowrap;overflow:visible}
+.habit-item{margin-top:8px}
+.habit-axis + .habit-item{margin-top:0}
+.habit-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;margin-bottom:3px}
+.habit-name{display:flex;align-items:center;gap:5px;min-width:0;overflow:hidden;color:var(--text-2);font-size:12px;font-weight:700;line-height:1.35;text-overflow:ellipsis;white-space:nowrap}
+.habit-dot{display:inline-block;flex-shrink:0;width:6px;height:6px;border-radius:50%}
+.habit-stat{flex-shrink:0;color:var(--muted);font-size:10px;font-weight:600;line-height:1.35;white-space:nowrap}
+.habit-stat b{color:var(--text-2);font-size:11px;font-weight:800}
+.habit-grid{display:grid;gap:1.5px}
+.habit-day{display:block;min-width:0;height:9px;border:1px solid transparent;border-radius:2.5px;background:var(--chk-bg);cursor:pointer;transition:transform .12s}
+.habit-day:active{transform:scale(.9)}
+.habit-day.done{background:var(--habit-color);border-color:transparent}
+.habit-day.missed{background:var(--card);border-color:var(--line-strong)}
+.habit-day.future{background:transparent;border:1px dashed var(--line);opacity:.45}
+.habit-day.is-today{box-shadow:0 0 0 1.5px var(--brand)}
+@media(prefers-color-scheme:dark){
+  .habit-day.missed{background:var(--chk-bg);border-color:var(--line-strong)}
+}
+@media(max-width:360px){
+  .habit-grid,.habit-axis{gap:1px}
+  .habit-day{height:8px;border-radius:2px}
+  .habit-name{font-size:11.5px}
+  .habit-stat{font-size:9.5px}
+  .habit-legend{gap:2px 6px;font-size:9px}
+}
+
+/* 总结页：本周饮水（周一到周日固定七格，可翻周） */
+.water-week-card .card-head{margin-bottom:4px}
+.water-week-nav{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 4px}
+.water-week-step{display:inline-flex;align-items:center;justify-content:center;flex:0 0 26px;width:26px;height:26px;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--chk-bg);color:var(--muted);cursor:pointer}
+.water-week-step svg{display:block;width:13px;height:13px}
+.water-week-step:active{opacity:.72;transform:scale(.96)}
+.water-week-range{color:var(--text-2);font-size:11px;font-weight:700;line-height:1.4;text-align:center;white-space:nowrap}
+.water-week-chart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:end;gap:3px}
+.ww-col{display:flex;flex-direction:column;align-items:center;min-width:0}
+.ww-amt{display:block;min-height:15px;color:var(--sky);font-size:9.5px;font-weight:800;line-height:1.5;letter-spacing:-.1px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ww-area{display:flex;align-items:flex-end;justify-content:center;width:100%;height:56px}
+.ww-bar{display:block;width:min(22px,62%);border-radius:5px 5px 3px 3px;background:linear-gradient(180deg,#6ec6f2 0%,#2e93d5 100%)}
+.ww-wd{display:block;margin-top:4px;color:var(--muted);font-size:9px;font-weight:600;line-height:1.3;white-space:nowrap}
+.ww-date{display:flex;align-items:center;justify-content:center;min-width:20px;min-height:20px;margin-top:1px;color:var(--text-2);font-size:11.5px;font-weight:800;line-height:1.3;white-space:nowrap}
+.ww-col.is-today .ww-wd{color:var(--brand)}
+.ww-col.is-today .ww-date{border-radius:50%;background:var(--brand);color:var(--on-brand);font-size:11px}
+.ww-col.future{opacity:.45}
+.water-week-foot{margin-top:5px;padding-top:6px;border-top:1px dashed var(--line);color:var(--muted);font-size:10px;font-weight:600;line-height:1.5;text-align:center;white-space:nowrap}
+.water-week-foot b{color:var(--sky);font-size:11px;font-weight:800}
+@media(prefers-color-scheme:dark){
+  .ww-bar{background:linear-gradient(180deg,#8ed6ff 0%,#3ea6e6 100%)}
+}
+@media(max-width:360px){
+  .water-week-chart{gap:2px}
+  .ww-amt{font-size:9px}
+  .ww-wd{font-size:8.5px}
+  .ww-date{font-size:11px}
+  .water-week-foot{font-size:9.3px}
+}
+.expiry-tag.neutral{padding-left:0;padding-right:0;border-color:transparent;background:transparent;color:var(--muted)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" class="toast"></div>
+<script>
+var SK='life_tracker_v5';
+var POOP_TYPES=[{v:'dry',l:'干'},{v:'normal',l:'正常'},{v:'soft',l:'不成形'},{v:'loose',l:'稀'},{v:'diarrhea',l:'拉肚子'}];
+var POOP_AMOUNTS=[{v:'little',l:'少'},{v:'normal',l:'中'},{v:'much',l:'多'}];
+var PALETTE=['#5261e8','#27a57f','#e18a3a','#7c6ce0','#d95d87','#2c97b8','#c9992f','#ae63bf'];
+var DESSERT_PALETTE=['#F7A8B8','#F8BE98','#F2D98A','#B2D8A7','#9CDBCB','#A6CCF2','#C9B8EB','#D8B9A0'];
+var DESSERT_OLD_MAP={'#5261e8':'#A6CCF2','#27a57f':'#B2D8A7','#e18a3a':'#F8BE98','#7c6ce0':'#C9B8EB','#d95d87':'#F7A8B8','#2c97b8':'#9CDBCB','#c9992f':'#F2D98A','#ae63bf':'#D8B9A0'};
+var TIPS=[
+  {t:"今天不用做到完美，愿意开始就很好。"},
+  {t:"慢一点没关系，你仍在往前走。"},
+  {t:"今天能照顾好自己一点点，就已经很棒。"},
+  {t:"先完成眼前最小的一件事，再慢慢来。"},
+  {t:"累了就歇一会儿，不必每一刻都用力。"},
+  {t:"你不用和谁比较，按自己的节奏就好。"},
+  {t:"今天也有值得期待的小事。"},
+  {t:"做得到就做，做不到就先放一放。"},
+  {t:"你的感受很重要，记得听听自己。"},
+  {t:"普通的一天，也值得被认真对待。"},
+  {t:"不必一下子解决所有问题，先走一步。"},
+  {t:"喝口水，伸个懒腰，再继续。"},
+  {t:"想把日子过好，先从好好吃饭开始。"},
+  {t:"允许自己有状态一般的时候。"},
+  {t:"有些答案，会在慢慢生活里出现。"},
+  {t:"今天迈出的一小步，也算数。"},
+  {t:"不必急着变好，平安就好。"},
+  {t:"你已经很努力了，别忘了歇一歇。"},
+  {t:"把注意力放回今天，把眼前的事做好。"},
+  {t:"心情低落的时候，也不必责怪自己。"},
+  {t:"世界很大，今天先照顾好这一方小小日常。"},
+  {t:"没有白走的路，每一步都算。"},
+  {t:"做喜欢的事，不需要等一个特别的日子。"},
+  {t:"慢慢来，比较快。"},
+  {t:"今天请对自己温柔一点。"},
+  {t:"说出口的感谢，会让平常的一天变亮。"},
+  {t:"不知道往哪走的时候，先把今天过好。"},
+  {t:"你的节奏，就是你的答案。"},
+  {t:"不必总是懂事，先照顾好自己的心情。"},
+  {t:"有在认真生活，就已经很了不起。"},
+  {t:"今天也是重新开始的一天。"},
+  {t:"好好吃饭，好好睡觉，就是了不起的日常。"},
+  {t:"做不到全部，就先做好一件。"},
+  {t:"给自己一点耐心，也给时间一点时间。"},
+  {t:"阳光会照进来，风也会替人带走一点疲惫。"},
+  {t:"今天的心情，值得被好好记下来。"},
+  {t:"不赶路的时候，也是在赶路。"},
+  {t:"每一次小小的坚持，都在悄悄改变你。"},
+  {t:"不需要一天都闪闪发光，做一会儿自己就好。"},
+  {t:"把日子过成自己喜欢的样子，哪怕只从这一秒开始。"},
+  {t:"今天的你，已经很好了。"},
+  {t:"先把心放稳，事情一件一件来。"},
+  {t:"愿意停下来照顾自己的人，都很勇敢。"},
+  {t:"今天允许自己慢半拍，也没关系。"},
+  {t:"一点一点来，日子会慢慢变清晰。"},
+  {t:"别忘了，你也值得被自己好好对待。"},
+  {t:"今天顺其自然，也是一种好好生活。"},
+  {t:"有些进步很安静，但它确实在发生。"},
+  {t:"不用把每一天都过得很满，留一点空白给自己。"},
+  {t:"今天的太阳，晒在肩上也是温柔的。"}
+];
+function moodSvg(inner){return '<svg class="mood-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+inner+'</svg>';}
+var MOOD_OPTIONS=[
+  {v:'happy',l:'开心',color:'var(--mood-happy)',svg:moodSvg('<circle cx="12" cy="12" r="9"/><path d="M7.8 13.3c1.1 2 2.5 3 4.2 3s3.1-1 4.2-3"/><path d="M8.4 9.4c.5-.6 1.3-.6 1.8 0M13.8 9.4c.5-.6 1.3-.6 1.8 0"/>')},
+  {v:'calm',l:'平静',color:'var(--mood-calm)',svg:moodSvg('<circle cx="12" cy="12" r="9"/><path d="M7.8 10.1c.5.6 1.2.6 1.7 0M14.5 10.1c.5.6 1.2.6 1.7 0"/><path d="M9.3 14.8c1.8 1 3.6 1 5.4 0"/>')},
+  {v:'normal',l:'一般',color:'var(--mood-normal)',svg:moodSvg('<circle cx="12" cy="12" r="9"/><path d="M8.7 9.9h.01M15.3 9.9h.01" stroke-width="2.3"/><path d="M9 15.1h6"/>')},
+  {v:'low',l:'低落',color:'var(--mood-low)',svg:moodSvg('<circle cx="12" cy="12" r="9"/><path d="M8.2 9.3l1.8.8M15.8 9.3l-1.8.8"/><path d="M8.8 16.2c1.5-1.4 4.9-1.4 6.4 0"/>')},
+  {v:'sad',l:'难过',color:'var(--mood-sad)',svg:moodSvg('<circle cx="12" cy="12" r="9"/><path d="M8.5 9.7h.01M15.5 9.7h.01" stroke-width="2.3"/><path d="M8.6 16.4c1.9-1.9 4.9-1.9 6.8 0"/><path d="M17.2 12.2c.9 1.3 1.3 2 1.3 2.7a1.3 1.3 0 0 1-2.6 0c0-.7.4-1.4 1.3-2.7z"/>')}
+];
+var state=null,tab='today',curDate=todayStr(),curMonth=todayStr().slice(0,7),summaryMode='month';
+var waterWeekStart=getMonday(todayStr());
+var tipIndex=0;
+var poopDraft={type:'normal',amount:'normal',note:''};
+var editingCycle=null,cycleDraft={name:'',period:3};
+var editingItem=null,itemDraft={name:'',unit:''};
+var noteModal=null,medOpen=false,docOpen=false,medShowAll=false,docShowAll=false,newMedName='',showArchivedMeds=false;
+var docForm=null,calPicker=null,sortMode=null,dailyCollapsed=true,dailyShowAll=false,pendingConfirm=null;
+var expiryOpen=false,expandedExpiry={},expiryForm=null,showProcessed=false,expiryNoteModal=null;
+var cycleShowAll=false;
+var todoOpen=false,todoDoneOpen=false,todoForm=null;
+var medEdit=null;
+var longPressTimer=null,longPressTarget=null,longPressStartX=0,longPressStartY=0,longPressFired=false;
+
+function pad2(n){return String(n).padStart(2,'0');}
+function todayStr(){var d=new Date();return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());}
+function dateAdd(s,days){var p=s.split('-').map(Number);var dt=new Date(p[0],p[1]-1,p[2]);dt.setDate(dt.getDate()+days);return dt.getFullYear()+'-'+pad2(dt.getMonth()+1)+'-'+pad2(dt.getDate());}
+function diffDays(a,b){var ay=a.split('-').map(Number),by=b.split('-').map(Number);return Math.round((new Date(ay[0],ay[1]-1,ay[2])-new Date(by[0],by[1]-1,by[2]))/86400000);}
+function dayOfYear(dt){var y=dt.getFullYear(),s=new Date(y,0,1);return Math.round((new Date(y,dt.getMonth(),dt.getDate())-s)/86400000)+1;}
+function normalizePeriodDays(v){if(!Array.isArray(v))return[];var seen={},out=[];v.forEach(function(d){if(typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&!seen[d]){seen[d]=true;out.push(d);}});return out.sort();}
+function getPeriodInfo(atDate){var arr=normalizePeriodDays(state&&state.periodDays).filter(function(d){return d<=atDate;}),lastEnd=null,start=null;arr.forEach(function(d){if(lastEnd===null||diffDays(d,lastEnd)>6)start=d;lastEnd=d;});return {start:start,elapsed:start?diffDays(atDate,start):null};}
+function hexToRgb(h){h=String(h).replace('#','');if(h.length===3)h=h.split('').map(function(x){return x+x;}).join('');if(h.length!==6)return[0,0,0];return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];}
+function colorDistance(a,b){var x=hexToRgb(a),y=hexToRgb(b);return Math.sqrt((x[0]-y[0])*(x[0]-y[0])+(x[1]-y[1])*(x[1]-y[1])+(x[2]-y[2])*(x[2]-y[2]));}
+function hslToHex(h,s,l){s/=100;l/=100;var c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2,r=0,g=0,b=0;if(h<60){r=c;g=x;}else if(h<120){r=x;g=c;}else if(h<180){g=c;b=x;}else if(h<240){g=x;b=c;}else if(h<300){r=x;b=c;}else{r=c;b=x;}function hx(v){var t=Math.round((v+m)*255).toString(16);return t.length<2?'0'+t:t;}return '#'+hx(r)+hx(g)+hx(b);}
+function getNextItemColor(){var used={};(state.dailyItems||[]).concat(state.cycleTasks||[]).forEach(function(it){if(it&&it.color)used[String(it.color).toLowerCase()]=true;});for(var i=0;i<PALETTE.length;i++){if(!used[PALETTE[i].toLowerCase()])return PALETTE[i];}var usedList=Object.keys(used);for(var n=0;n<6000;n++){var c=hslToHex((n*137.508+18)%360,38+(n%4)*4,64+(n%5)*2);if(used[c.toLowerCase()])continue;var ok=true;for(var j=0;j<usedList.length;j++){if(colorDistance(c,usedList[j])<24){ok=false;break;}}if(ok)return c;}return hslToHex((usedList.length*137.508+18)%360,42,66);}
+function dailyDisplayColor(it){
+  var c=String(it&&it.color||'').toLowerCase();
+  for(var i=0;i<DESSERT_PALETTE.length;i++){if(DESSERT_PALETTE[i].toLowerCase()===c)return DESSERT_PALETTE[i];}
+  if(DESSERT_OLD_MAP[c])return DESSERT_OLD_MAP[c];
+  if(/^#[0-9a-f]{3,6}$/i.test(c)){
+    var best=0,bd=Infinity;
+    for(var j=0;j<PALETTE.length;j++){var dd=colorDistance(c,PALETTE[j]);if(dd<bd){bd=dd;best=j;}}
+    if(bd<85)return DESSERT_PALETTE[best];
+  }
+  var list=state.dailyItems||[],idx=list.indexOf(it);if(idx<0)idx=0;
+  return DESSERT_PALETTE[idx%DESSERT_PALETTE.length];
+}
+function getNextDailyColor(){
+  var used={};(state.dailyItems||[]).forEach(function(it){used[dailyDisplayColor(it)]=true;});
+  for(var i=0;i<DESSERT_PALETTE.length;i++){if(!used[DESSERT_PALETTE[i]])return DESSERT_PALETTE[i];}
+  return DESSERT_PALETTE[(state.dailyItems||[]).length%DESSERT_PALETTE.length];
+}
+function hasDoneTodosOn(d){return (state.todos||[]).some(function(t){return t.done&&t.completedAt===d;});}
+
+function esc(s){return s===null||s===undefined?'':String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+var ICONS={
+  check:'<path d="M5 12.5l4.2 4.2L19 7"/>',
+  todo:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1.3 1.3L7.7 5M4 12l1.3 1.3L7.7 11M4 18l1.3 1.3L7.7 17"/>',
+  cycle:'<path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',
+  water:'<path d="M12 2.8c-2.7 4-7 7.4-7 12a7 7 0 0 0 14 0c0-4.6-4.3-8-7-12z"/><path d="M8.5 14.5a3.5 3.5 0 0 0 3.5 3.5"/>',
+  poop:'<path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h7a2.5 2.5 0 1 1-2.5 2.5"/>',
+  sleep:'<path d="M20.5 14.2A8.7 8.7 0 0 1 9.8 3.5a.6.6 0 0 0-.8-.7A9.5 9.5 0 1 0 21.2 15a.6.6 0 0 0-.7-.8z"/>',
+  daily:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8.5 15l2.3 2.3 4.7-4.8"/>',
+  period:'<path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/>',
+  med:'<path d="M10.5 20.5a5 5 0 0 1-7-7l10-10a5 5 0 0 1 7 7l-10 10z"/><path d="M7 7l10 10"/>',
+  doc:'<rect x="4" y="4" width="16" height="17" rx="3"/><path d="M9 9h6M12 6v6M8 16h8"/>',
+  expiry:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  diary:'<path d="M20 4c-9 0-15 4-15 11a5 5 0 0 0 5 5c7 0 10-6 10-16z"/><path d="M4 21c2-6 6-9 11-11"/>',
+  calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>',
+  backup:'<path d="M12 3l8 3v6c0 4.7-3.2 8.2-8 9.7C7.2 20.2 4 16.7 4 12V6l8-3z"/><path d="M9 12l2.2 2.2L15.5 10"/>',
+  home:'<path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M5.5 10v9a1.5 1.5 0 0 0 1.5 1.5h3v-6h4v6h3a1.5 1.5 0 0 0 1.5-1.5v-9"/>',
+  chart:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+  settings:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/>',
+  refresh:'<path d="M20 11a8 8 0 0 0-14.8-3M4 4v5h5M4 13a8 8 0 0 0 14.8 3M20 20v-5h-5"/>',
+  left:'<path d="M15 6l-6 6 6 6"/>',
+  right:'<path d="M9 6l6 6-6 6"/>',
+  mood:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.5 2.2 2.2 3.5 2.2s2.5-.7 3.5-2.2"/><path d="M8.7 9.8h.01M15.3 9.8h.01"/>',
+  chevron:'<path d="M6 9l6 6 6-6"/>',
+  note:'<path d="M4 20h4L19.2 8.8a2 2 0 0 0 0-2.8l-1.2-1.2a2 2 0 0 0-2.8 0L4 16v4z"/><path d="M14 6l4 4"/>',
+  export:'<path d="M12 3v12M7 8l5-5 5 5M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/>',
+  import:'<path d="M12 15V3M7 10l5 5 5-5M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/>'
+};
+function svgIcon(name){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+(ICONS[name]||'')+'</svg>';}
+function icon(name){return '<span class="ic ic-'+name+'">'+svgIcon(name)+'</span>';}
+function sectionTitle(icName,text){return '<h2>'+icon(icName)+'<span>'+text+'</span></h2>';}
+function foldCue(open){return '<span class="fold-arrow'+(open?' open':'')+'" aria-hidden="true">'+svgIcon('chevron')+'</span>';}
+function renderTopbar(){return '<header class="topbar"><div class="brand"><span class="brand-mark">'+svgIcon('check')+'</span><span class="brand-name">我要打卡</span></div><span class="local-chip"><i class="local-dot"></i>本地保存</span></header>';}
+function fmtDate(s){var p=s.split('-');var dt=new Date(+p[0],+p[1]-1,+p[2]);var wd=['日','一','二','三','四','五','六'][dt.getDay()];return(+p[1])+'月'+(+p[2])+'日 周'+wd;}
+function getMonday(s){var p=s.split('-').map(Number);var dt=new Date(p[0],p[1]-1,p[2]);var off=(dt.getDay()+6)%7;dt.setDate(dt.getDate()-off);return dt.getFullYear()+'-'+pad2(dt.getMonth()+1)+'-'+pad2(dt.getDate());}
+function dayOfMonth(ds){return+ds.slice(8,10);}
+function showToast(msg){var el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(showToast._t);showToast._t=setTimeout(function(){el.classList.remove('show');},1600);}
+function askConfirm(title,msg,onOk,okLabel){pendingConfirm={title:title,msg:msg,onOk:onOk,okLabel:okLabel||'删除'};renderApp();}
+function poopColor(t){if(t==='dry')return'#5D4037';if(t==='normal')return'#B88348';if(t==='soft')return'#E0A800';if(t==='loose')return'#EB7A1D';if(t==='diarrhea')return'#D93025';return'#B88348';}
+function parseTimeStr(str){if(!str)return null;str=String(str).trim().replace(/：/g,':');var h,m;if(str.indexOf(':')>=0){var p=str.split(':');h=parseInt(p[0],10);m=parseInt(p[1],10);}else{var dg=str.replace(/\D/g,'');if(!dg)return null;if(dg.length<=2){h=parseInt(dg,10);m=0;}else if(dg.length===3){h=parseInt(dg.slice(0,1),10);m=parseInt(dg.slice(1),10);}else{h=parseInt(dg.slice(0,2),10);m=parseInt(dg.slice(2,4),10);}}if(isNaN(h)||isNaN(m))return null;h=Math.max(0,Math.min(23,h));m=Math.max(0,Math.min(59,m));return pad2(h)+':'+pad2(m);}
+function calcSleepMinutes(sl){if(!sl||!sl.start||!sl.end)return null;var st=parseTimeStr(sl.start),en=parseTimeStr(sl.end);if(!st||!en)return null;var a=st.split(':').map(Number),b=en.split(':').map(Number);var m=(b[0]*60+b[1])-(a[0]*60+a[1]);if(m<0)m+=1440;return m;}
+function sleepQualityOf(sl){var mm=calcSleepMinutes(sl);if(mm===null)return null;var st=parseTimeStr(sl.start),en=parseTimeStr(sl.end);if(!st||!en)return null;var a=st.split(':').map(Number),b=en.split(':').map(Number);var bed=(a[0]<12?a[0]+24:a[0])*60+a[1];var score=(bed<=1470?1:0)+(b[0]*60+b[1]<=510?1:0)+(mm>=420?1:0);return{score:score,mins:mm};}
+function sleepStr(m){return Math.floor(m/60)+'小时'+(m%60)+'分';}
+function sleepOff(h,m){var v=h*60+m;if(v<1260)v+=1440;return v-1260;}
+function defaultState(){return{version:7,days:{},cycleTasks:[{id:'wash',name:'洗头',period:3,color:'#7fb3d5',alwaysShow:false},{id:'bedsheet',name:'换床单',period:14,color:'#8fb996',alwaysShow:false}],cycleLog:{},dailyItems:[],meds:[],doctors:[],periodDays:[],expiryItems:[],expiryHistory:[],lastBackupAt:0,todos:[],tipDate:'',tipIndex:-1};}
+function normalizeData(d){
+  if(!d)return defaultState();
+  if(!d.days)d.days={};if(!d.cycleLog)d.cycleLog={};if(!d.cycleTasks)d.cycleTasks=[];if(!d.dailyItems)d.dailyItems=[];if(!d.meds)d.meds=[];if(!d.doctors)d.doctors=[];
+  if(!Array.isArray(d.periodDays))d.periodDays=[];d.periodDays=normalizePeriodDays(d.periodDays);
+  if(!Array.isArray(d.expiryItems))d.expiryItems=[];if(!Array.isArray(d.expiryHistory))d.expiryHistory=[];
+  if(typeof d.lastBackupAt!=='number'||!isFinite(d.lastBackupAt))d.lastBackupAt=0;
+  if(!Array.isArray(d.todos))d.todos=[];
+  delete d.timers;delete d.timerSessions;delete d.timerSession;
+  if(typeof d.tipDate!=='string')d.tipDate='';
+  if(typeof d.tipIndex!=='number'||!isFinite(d.tipIndex))d.tipIndex=-1;
+  d.cycleTasks.forEach(function(t){if(typeof t.alwaysShow!=='boolean')t.alwaysShow=false;});
+  d.todos.forEach(function(t){if(!t.id)t.id='t'+Math.random().toString(36).slice(2,8);if(typeof t.done!=='boolean')t.done=false;if(!t.reminders||typeof t.reminders!=='object')t.reminders={};if(!t.createdAt)t.createdAt=todayStr();});
+  Object.keys(d.days).forEach(function(dt){var day=d.days[dt];if(day.mood&&!MOOD_OPTIONS.some(function(m){return m.v===day.mood;}))delete day.mood;if(day.poop)day.poop.forEach(function(p){if(p.type==='water')p.type='diarrhea';});if(day.checkins)Object.keys(day.checkins).forEach(function(k){var c=day.checkins[k];if(c&&typeof c.count==='number'&&!c.done&&c.count>0)c.done=true;});if(day.sleep&&day.sleep.startH!==undefined&&day.sleep.start===undefined){day.sleep.start=pad2(day.sleep.startH)+':'+pad2(day.sleep.startM||0);day.sleep.end=pad2(day.sleep.endH||0)+':'+pad2(day.sleep.endM||0);}});
+  return d;
+}
+function load(){var keys=[SK,'life_tracker_v4','life_tracker_v3','life_tracker_v2'];for(var i=0;i<keys.length;i++){try{var r=localStorage.getItem(keys[i]);if(r){var d=JSON.parse(r);if(d&&d.days)return normalizeData(d);}}catch(e){}}return defaultState();}
+function save(){try{localStorage.setItem(SK,JSON.stringify(state));}catch(e){}}
+function getDay(d){return state.days[d]||{};}
+function ensureDay(d){if(!state.days[d])state.days[d]={};return state.days[d];}
+function getLastDone(id,before){var log=state.cycleLog[id]||[];var f=before?log.filter(function(x){return x<=before;}):log;if(!f.length)return null;return f.slice().sort().pop();}
+function isDoneOn(id,d){return(state.cycleLog[id]||[]).indexOf(d)>=0;}
+function toggleCycle(id,d){if(!state.cycleLog[id])state.cycleLog[id]=[];var log=state.cycleLog[id],i=log.indexOf(d);if(i>=0)log.splice(i,1);else log.push(d);save();}
+function lastPoopBefore(d){var a=Object.keys(state.days).filter(function(x){return x<=d&&state.days[x].poop&&state.days[x].poop.length;}).sort();return a.length?a[a.length-1]:null;}
+function medTakenCount(day){var ml=day.medLogs||{},c=0;state.meds.filter(function(m){return m.active;}).forEach(function(m){var l=ml[m.id];if(l&&(l.m||l.n||l.e))c++;});return c;}
+function medTimesCount(l){return l?((l.m?1:0)+(l.n?1:0)+(l.e?1:0)):0;}
+function pickRandomTip(exclude){if(TIPS.length<=1)return 0;var n=Math.floor(Math.random()*(TIPS.length-1));if(exclude>=0&&n>=exclude)n++;return n;}
+function syncDailyTip(){var td=todayStr();if(state.tipDate!==td||typeof state.tipIndex!=='number'||state.tipIndex<0||state.tipIndex>=TIPS.length){var prev=(typeof state.tipIndex==='number'&&state.tipIndex>=0&&state.tipIndex<TIPS.length)?state.tipIndex:-1;state.tipIndex=pickRandomTip(prev);state.tipDate=td;save();}tipIndex=state.tipIndex;}
+function getTip(){return TIPS[tipIndex%TIPS.length];}
+function diffMonths(a,b){var x=a.split('-').map(Number),y=b.split('-').map(Number);var n=(y[0]-x[0])*12+(y[1]-x[1]);if(y[2]<x[2])n--;return n;}
+function getActiveTodos(){return (state.todos||[]).filter(function(t){return !t.done;}).slice().sort(function(a,b){if(a.due&&b.due)return a.due<b.due?-1:a.due>b.due?1:0;if(a.due)return -1;if(b.due)return 1;return 0;});}
+function getDoneTodos(){return (state.todos||[]).filter(function(t){return t.done;}).slice().sort(function(a,b){return (b.completedAt||'')<(a.completedAt||'')?-1:1;});}
+function todoReminder(t,today){if(!t||t.done||!t.due)return null;var days=diffDays(t.due,today);if(days<0)return{kind:'overdue',days:days};if(days<=7)return{kind:'daily',days:days};if(days<=15){if(t.reminders&&t.reminders['15'])return null;return{kind:'milestone',stage:'15',days:days,key:'15'};}if(days<=30){if(t.reminders&&t.reminders['30'])return null;return{kind:'milestone',stage:'30',days:days,key:'30'};}if(t.createdAt&&diffMonths(t.createdAt,t.due)>=6){var dp=t.due.split('-').map(Number),now=new Date(),dim=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();var target=Math.min(dp[2],dim);if(now.getDate()>=target){var mk='m:'+now.getFullYear()+'-'+pad2(now.getMonth()+1);if(!(t.reminders&&t.reminders[mk]))return{kind:'milestone',stage:'month',days:days,key:mk};}}return null;}
+function todoMeta(t){if(!t.due)return{cls:'',text:'无截止日'};var n=diffDays(t.due,todayStr());if(n<0)return{cls:'overdue',text:'已超期 '+(-n)+' 天'};if(n===0)return{cls:'near',text:'今天截止'};if(n<=7)return{cls:'near',text:'还有 '+n+' 天截止'};return{cls:'',text:'还有 '+n+' 天截止'};}
+function todoShortDate(s){if(!s)return'';var p=s.split('-');return(+p[1])+'月'+(+p[2])+'日';}
+function renderTodoCard(){
+  var active=getActiveTodos(),done=getDoneTodos();
+  var todayDone=done.filter(function(t){return t.completedAt===curDate;});
+  var otherDone=done.filter(function(t){return t.completedAt!==curDate;});
+  var body='';
+  if(todoOpen){
+    body+='<div class="todo-body" style="margin-top:8px">';
+    if(active.length){
+      active.forEach(function(t){var m=todoMeta(t);body+='<div class="todo-item'+(m.cls==='overdue'?' overdue':'')+'"><button class="todo-check" data-action="todo-complete" data-id="'+esc(t.id)+'" aria-label="完成待办"></button><div class="todo-main"><div class="todo-name">'+esc(t.name)+'</div><div class="todo-meta '+m.cls+'">'+m.text+(t.due?' · '+todoShortDate(t.due):'')+'</div>'+(t.note?'<div class="todo-note">'+esc(t.note)+'</div>':'')+'</div><button class="cycle-edit" data-action="edit-todo" data-id="'+esc(t.id)+'" aria-label="编辑待办">⋯</button></div>';});
+    }else if(!todayDone.length){
+      body+='<div class="empty">没有未完成的待办</div>';
+    }
+    if(todayDone.length){
+      body+='<div class="todo-done-label todo-today-label">今天已完成 · '+todayDone.length+' 项</div><div class="todo-done-list todo-today-list">';
+      todayDone.forEach(function(t){body+='<div class="todo-done-item todo-today-item"><span class="todo-done-name">'+esc(t.name)+'</span><span class="todo-done-meta">'+(t.completedAt?todoShortDate(t.completedAt):'已完成')+'</span><button class="btn sm" data-action="todo-restore" data-id="'+esc(t.id)+'">撤销</button><button class="btn sm danger" data-action="todo-delete-done" data-id="'+esc(t.id)+'">删除</button></div>';});
+      body+='</div>';
+    }
+    body+='<button class="btn sm btn-add" data-action="add-todo" style="width:100%;margin-top:6px">＋ 添加待办</button>';
+    if(otherDone.length){
+      body+='<button type="button" class="todo-done-toggle" data-action="toggle-todo-done" aria-expanded="'+(todoDoneOpen?'true':'false')+'"><span>已完成 · '+otherDone.length+' 项</span>'+foldCue(todoDoneOpen)+'</button>';
+      if(todoDoneOpen){
+        body+='<div class="todo-done-list">';
+        otherDone.forEach(function(t){body+='<div class="todo-done-item"><span class="todo-done-name">'+esc(t.name)+'</span><span class="todo-done-meta">'+(t.completedAt?todoShortDate(t.completedAt):'已完成')+'</span><button class="btn sm" data-action="todo-restore" data-id="'+esc(t.id)+'">撤销</button><button class="btn sm danger" data-action="todo-delete-done" data-id="'+esc(t.id)+'">删除</button></div>';});
+        body+='</div>';
+      }
+    }
+    body+='</div>';
+  }
+  return '<div class="card todo-card"><div class="fold-head todo-head" data-action="toggle-todo"><div class="fold-title">'+icon('todo')+'<span class="fold-label">待办</span><span class="fold-count">'+active.length+' 项未完成</span></div>'+foldCue(todoOpen)+'</div>'+body+'</div>';
+}
+function renderTodoModal(){if(!todoForm)return'';return '<div class="modal"><div class="modal-box"><div class="modal-title">'+(todoForm.mode==='new'?'添加待办':'修改待办')+'</div><label class="muted small">待办名称</label><input class="input" id="todoName" placeholder="例如：期末小组作业" value="'+esc(todoForm.name)+'"><label class="muted small">截止日期（可选，点这里选）</label><input class="input" type="date" id="todoDue" value="'+esc(todoForm.due)+'"><label class="muted small">备注（可选）</label><textarea class="input" id="todoNote" rows="2" placeholder="想到什么就写什么">'+esc(todoForm.note)+'</textarea><div class="modal-actions">'+(todoForm.mode==='edit'?'<button class="btn danger" data-action="todo-delete">删除</button>':'')+'<button class="btn" data-action="todo-cancel">取消</button><button class="btn primary" data-action="todo-save" style="width:auto;margin:0">保存</button></div></div></div>';}
+
+function renderCalendarMonth(month){
+  var p=month.split('-'),y=+p[0],m=+p[1],ld=new Date(y,m,0).getDate(),cells=[],off=(new Date(y,m-1,1).getDay()+6)%7;
+  for(var i=0;i<off;i++)cells.push('<div class="cal-cell empty"></div>');
+  for(var d=1;d<=ld;d++){
+    var ds=month+'-'+pad2(d),day=state.days[ds]||{},today=todayStr();
+    var poop=(day.poop||[]).slice(0,3).map(function(x){return '<span class="cal-poop-dot" style="background:'+poopColor(x.type)+'"></span>';}).join('');
+    var items='';
+    state.cycleTasks.forEach(function(t){if(isDoneOn(t.id,ds))items+='<span class="cal-item" style="--item-color:'+(t.color||'#6b9bd1')+'" title="'+esc(t.name)+'">✓'+esc(t.name)+'</span>';});
+    (state.todos||[]).forEach(function(t){if(t.done&&t.completedAt===ds)items+='<span class="cal-item" style="--item-color:var(--brand)" title="'+esc(t.name)+'">✓'+esc(t.name)+'</span>';});
+    var pmarked=(state.periodDays||[]).indexOf(ds)>=0;
+    var hasMed=Object.keys(day.medLogs||{}).some(function(k){return medTimesCount(day.medLogs[k])>0;});
+    var hasDoc=state.doctors.some(function(x){return x.date===ds;});
+    var hasDiary=!!(day.gratitude&&day.gratitude.trim());
+    var marks=(hasMed||hasDoc||hasDiary)?'<div class="cal-marks">'+(hasMed?'<span class="cal-mark med">药</span>':'')+(hasDoc?'<span class="cal-mark doc">医</span>':'')+(hasDiary?'<span class="cal-mark cal-diary">记</span>':'')+'</div>':'';
+    cells.push('<div class="cal-cell '+(ds===today?'today ':'')+(pmarked?'period':'')+'" data-action="jump-day" data-date="'+ds+'"><div class="cal-date"><span class="cal-daynum">'+d+'</span><span class="cal-poop-dots">'+poop+'</span></div>'+items+marks+'</div>');
+  }
+  return '<div class="cal"><div class="cal-head">'+['一','二','三','四','五','六','日'].map(function(w){return '<span>'+w+'</span>';}).join('')+'</div><div class="cal-grid">'+cells.join('')+'</div></div>';
+}
+function isCheckinDone(c){return!!(c&&(c.done||(c.count!==''&&c.count!==null&&c.count!==undefined&&Number(c.count)>0)));}
+function relDayNoun(d){
+  var n=diffDays(d,todayStr());
+  if(n===0)return '今天';
+  if(n===-1)return '昨天';
+  if(n===-2)return '前天';
+  if(n===1)return '明天';
+  if(n===2)return '后天';
+  return Math.abs(n)+' 天'+(n<0?'前':'后');
+}
+function fmtWeekContext(d){
+  var mon=getMonday(d),sun=dateAdd(mon,6),nowMon=getMonday(todayStr());
+  var prefix='';
+  if(mon===nowMon)prefix='本周 · ';
+  else if(mon===dateAdd(nowMon,-7))prefix='上周 · ';
+  else if(mon===dateAdd(nowMon,7))prefix='下周 · ';
+  return prefix+(+mon.slice(5,7))+'月'+(+mon.slice(8,10))+'日–'+(+sun.slice(5,7))+'月'+(+sun.slice(8,10))+'日';
+}
+function dayHasDailyRecords(d){
+  var c=(getDay(d).checkins)||{};
+  return Object.keys(c).some(function(k){var x=c[k];return !!(x&&(isCheckinDone(x)||(x.count!==undefined&&x.count!==null&&String(x.count).trim()!=='')||(x.note&&String(x.note).trim())));});
+}
+function dayHasMedRecords(d){
+  var ml=getDay(d).medLogs||{};
+  return Object.keys(ml).some(function(k){var l=ml[k];return !!(l&&(medTimesCount(l)>0||(l.note&&String(l.note).trim())));});
+}
+function dayHasDocRecords(d){return (state.doctors||[]).some(function(x){return x.date===d;});}
+function waterTotalForDate(d){
+  var arr=(state.days[d]||{}).water||[];
+  return arr.reduce(function(s,w){return s+(Number(w)||0);},0);
+}
+function syncPanelsForDate(){
+  todoOpen=getActiveTodos().length>0||hasDoneTodosOn(curDate);
+  todoDoneOpen=false;
+  dailyCollapsed=!dayHasDailyRecords(curDate);
+  dailyShowAll=false;
+  medOpen=dayHasMedRecords(curDate);
+  medShowAll=false;
+  docOpen=dayHasDocRecords(curDate);
+  docShowAll=false;
+}
+function renderNavbar(){return '<div class="navbar" role="navigation" aria-label="主导航"><button class="'+(tab==='today'?'active':'')+'" data-action="tab" data-tab="today">'+svgIcon('home')+'<span>今日</span></button><button class="'+(tab==='summary'?'active':'')+'" data-action="tab" data-tab="summary">'+svgIcon('chart')+'<span>总结</span></button><button class="'+(tab==='settings'?'active':'')+'" data-action="tab" data-tab="settings">'+svgIcon('settings')+'<span>设置</span></button></div>';}
+function renderBackfillBar(){if(curDate===todayStr())return'';return '<div class="backfill-bar"><span>正在补记：'+fmtDate(curDate)+'（非今天）</span><button data-action="go-today">回到今天</button></div>';}
+
+function expiryDaysLeft(it){return diffDays(it.expiry,todayStr());}
+function getSortedExpiryItems(){return (state.expiryItems||[]).filter(function(it){return it&&it.expiry;}).slice().sort(function(a,b){return a.expiry<b.expiry?-1:a.expiry>b.expiry?1:0;});}
+function expiryDayLabel(n){if(n===0)return'今天到期';if(n>0)return'还有 '+n+' 天过期';return'已过期 '+(-n)+' 天';}
+function processExpiryItem(id){var idx=(state.expiryItems||[]).findIndex(function(it){return it.id===id;});if(idx<0)return;var it=state.expiryItems.splice(idx,1)[0];delete it.snoozeOn;it.processedAt=todayStr();if(!Array.isArray(state.expiryHistory))state.expiryHistory=[];state.expiryHistory.unshift(it);save();renderApp();showToast('已处理：'+it.name);}
+function renderTopNotices(){
+  var html='',today=todayStr(),items=getSortedExpiryItems();
+  var expired=items.filter(function(it){return expiryDaysLeft(it)<0;});
+  var activeTodos=getActiveTodos(),overdueTodos=activeTodos.filter(function(t){var r=todoReminder(t,today);return r&&r.kind==='overdue';});
+  if(expired.length||overdueTodos.length){html+='<div class="expired-top">';expired.forEach(function(it){html+='<div class="expired-top-row"><span><i class="alert-dot"></i>'+esc(it.name)+'：已过期 '+(-expiryDaysLeft(it))+' 天</span><button class="process-btn" data-action="process-expiry" data-id="'+esc(it.id)+'">处理</button></div>';});overdueTodos.forEach(function(t){var r=todoReminder(t,today);html+='<div class="expired-top-row"><span><i class="alert-dot"></i>'+esc(t.name)+'：已超期 '+(-r.days)+' 天</span><button class="process-btn" data-action="complete-todo-top" data-id="'+esc(t.id)+'">完成</button></div>';});html+='</div>';}
+  var near=items.filter(function(it){var n=expiryDaysLeft(it);return n>=0&&n<=7&&it.snoozeOn!==today;});
+  var toy=[];activeTodos.forEach(function(t){var r=todoReminder(t,today);if(r&&(r.kind==='daily'||r.kind==='milestone')){if(!(r.kind==='daily'&&t.snoozeOn===today))toy.push({t:t,r:r});}});
+  if(near.length||toy.length){html+='<div class="near-top"><div class="near-top-text near-top-lines">';if(near.length)html+='<span class="near-line"><span class="notice-kind">物品</span>'+near.map(function(it,i){var n=expiryDaysLeft(it);return '<span class="near-piece">'+esc(it.name)+(n===0?'今天到期':'还有 '+n+' 天过期')+(i<near.length-1?'、':'')+'</span>';}).join('')+'</span>';if(toy.length)html+='<span class="near-line"><span class="notice-kind">待办</span>'+toy.map(function(x,i){return '<span class="near-piece">'+esc(x.t.name)+(x.r.days===0?'今天截止':'还有 '+x.r.days+' 天截止')+(i<toy.length-1?'、':'')+'</span>';}).join('')+'</span>';html+='</div><button class="notice-x" data-action="dismiss-near" aria-label="关闭今天的临期提醒">×</button></div>';}
+  var p=getPeriodInfo(today);if(p.start&&p.elapsed>=27)html+='<div class="period-top">'+svgIcon('period')+'距上次月经已过去 <b>'+p.elapsed+'</b> 天</div>';
+  return html?'<div class="top-notices">'+html+'</div>':'';
+}
+function renderExpiryCard(){
+  var items=getSortedExpiryItems(),expiredCount=0,nearCount=0;
+  items.forEach(function(it){var n=expiryDaysLeft(it);if(n<0)expiredCount++;else if(n<=7)nearCount++;});
+  var live=curDate===todayStr(),meta='';
+  if(items.length){meta+='<span class="expiry-count">共 '+items.length+' 件</span>';if(expiredCount)meta+='<span class="expiry-tag '+(live?'expired':'neutral')+'">已过期 '+expiredCount+'</span>';if(nearCount)meta+='<span class="expiry-tag '+(live?'near':'neutral')+'">临期 '+nearCount+'</span>';}
+  var body='';
+  if(expiryOpen){
+    body+='<div class="expiry-body">';
+    if(!items.length)body+='<div class="empty">还没有物品，点下面添加</div>';
+    items.forEach(function(it){
+      var n=expiryDaysLeft(it),cls=live?(n<=0?'expired':n<=7?'near':'normal'):'normal',open=!!expandedExpiry[it.id],hasNote=!!(it.note&&it.note.trim());
+      body+='<div class="expiry-item '+cls+'"><div class="expiry-row"><span class="expiry-name">'+esc(it.name)+'</span><span class="expiry-days '+cls+'">'+expiryDayLabel(n)+'</span><button type="button" class="expiry-note-btn'+(hasNote?' has-note':'')+'" data-action="open-expiry-note" data-id="'+esc(it.id)+'">备注</button><button type="button" class="expiry-more" data-action="toggle-expiry-item" data-id="'+esc(it.id)+'" aria-expanded="'+(open?'true':'false')+'" aria-label="更多操作">⋯</button></div>';
+      if(open){body+='<div class="expiry-detail"><div class="expiry-actions"><button class="btn sm" data-action="edit-expiry" data-id="'+esc(it.id)+'">修改</button><button class="btn sm danger" data-action="delete-expiry" data-id="'+esc(it.id)+'">删除</button><button class="btn sm" data-action="process-expiry" data-id="'+esc(it.id)+'">处理</button></div></div>';}
+      body+='</div>';
+    });
+    body+='<button class="btn sm" data-action="add-expiry" style="width:100%;margin-top:6px">＋ 添加物品</button>';
+    var hist=state.expiryHistory||[];
+    if(hist.length){body+='<button class="btn sm" data-action="toggle-expiry-history" style="width:100%;margin-top:6px">'+(showProcessed?'收起已处理记录':'已处理记录 ('+hist.length+')')+'</button>';if(showProcessed){body+='<div class="expiry-history">';hist.forEach(function(it){var pd=it.processedAt?fmtDate(it.processedAt):'—';body+='<div class="expiry-history-row"><div class="expiry-history-info"><div class="expiry-history-name">'+esc(it.name)+'</div><div class="expiry-history-meta">处理于 '+pd+' · 到期 '+(it.expiry?fmtDate(it.expiry):'—')+'</div>'+(it.note&&it.note.trim()?'<div class="expiry-history-meta">备注：'+esc(it.note)+'</div>':'')+'</div><button class="btn sm" data-action="restore-expiry" data-id="'+esc(it.id)+'">恢复</button></div>';});body+='</div>';}}
+    body+='</div>';
+  }
+  var urgency='';
+  if(live){
+    if(items.some(function(it){return expiryDaysLeft(it)<=0;}))urgency=' expiry-expired';
+    else if(items.some(function(it){return expiryDaysLeft(it)<=7;}))urgency=' expiry-near';
+  }
+  return '<div class="card expiry-card'+urgency+'"><div class="fold-head" data-action="toggle-expiry"><div class="fold-title">'+icon('expiry')+'<span class="fold-label">物品有效期</span></div><div class="expiry-head-meta">'+meta+foldCue(expiryOpen)+'</div></div>'+body+'</div>';
+}
+function renderWeekStrip(d){
+  var mon=getMonday(d),h='',wds=['一','二','三','四','五','六','日'];
+  for(var i=0;i<7;i++){
+    var ds=dateAdd(mon,i);
+    h+='<button type="button" class="week-day'+(ds===d?' active':'')+(ds===todayStr()?' today':'')+'" data-action="pick-day" data-date="'+ds+'" aria-label="'+esc(fmtDate(ds))+'"><span class="week-wd">周'+wds[i]+'</span><span class="week-num">'+(+ds.slice(8,10))+'</span></button>';
+  }
+  return '<div class="week-strip" role="group" aria-label="本周日期">'+h+'</div>';
+}
+function dailySummaryHtml(day){
+  var tc=day.checkins||{},html='';
+  state.dailyItems.forEach(function(it){
+    var c=tc[it.id];if(!c)return;
+    var done=isCheckinDone(c),hasCount=c.count!==undefined&&c.count!==null&&String(c.count).trim()!=='',note=c.note&&String(c.note).trim();
+    if(!done&&!hasCount&&!note)return;
+    var val=hasCount?(esc(String(c.count))+esc(it.unit||'')):(done?'已完成':'');
+    html+='<div class="daily-summary-row'+(done?' done':'')+'"><span class="daily-name"><span class="item-dot" style="background:'+dailyDisplayColor(it)+'"></span>'+esc(it.name)+'</span>'+(val?'<span class="daily-summary-val">'+(done?'✓ ':'')+val+'</span>':'')+(note?'<span class="daily-summary-note">'+esc(note)+'</span>':'')+'</div>';
+  });
+  return html;
+}
+function medSummaryHtml(day){
+  var ml=day.medLogs||{},html='';
+  state.meds.forEach(function(m){
+    var l=ml[m.id];if(!l)return;
+    var ts='';if(l.m)ts+='<span class="med-chip">早</span>';if(l.n)ts+='<span class="med-chip">中</span>';if(l.e)ts+='<span class="med-chip">晚</span>';
+    var note=l.note&&String(l.note).trim();
+    if(!ts&&!note)return;
+    html+='<div class="med-summary-row"><div class="med-summary-top"><span class="med-summary-name">'+esc(m.name)+'</span>'+(ts?'<span class="med-summary-times">'+ts+'</span>':'')+'</div>'+(note?'<div class="med-summary-note">'+esc(note)+'</div>':'')+'</div>';
+  });
+  return html;
+}
+function docFieldsHtml(d){
+  return '<b>'+fmtDate(d.date)+'</b> · 原因：'+esc(d.reason||'—')+(d.duration?' · 持续 '+esc(d.duration):'')+'<br>'+(d.hospital?'医院/科室：'+esc(d.hospital)+'<br>':'')+(d.diagnosis?'诊断：'+esc(d.diagnosis)+'<br>':'')+(d.medsGiven?'开了：'+esc(d.medsGiven)+'<br>':'')+(d.note?'备注：'+esc(d.note):'');
+}
+function renderToday(){
+  var day=getDay(curDate),water=day.water||[],waterTotal=water.reduce(function(s,w){return s+(Number(w)||0);},0),tip=getTip();
+  var cycleIsVisible=function(t){if(t.alwaysShow)return true;var last=getLastDone(t.id,curDate);if(!last)return true;return diffDays(curDate,last)>=t.period-3;};
+  var cycleShowAllNow=cycleShowAll||sortMode==='cycle';
+  var cycleList=cycleShowAllNow?state.cycleTasks:state.cycleTasks.filter(cycleIsVisible);
+  var cycleHidden=state.cycleTasks.length-cycleList.length;
+  var cycleHtml='';
+  state.cycleTasks.forEach(function(t,idx){
+    if(cycleList.indexOf(t)<0)return;
+    var last=getLastDone(t.id,curDate),cls='cycle-item',status='';
+    if(isDoneOn(t.id,curDate))status='今天已完成 ✓';
+    else if(!last)status='尚未记录';
+    else{var dd=diffDays(curDate,last);status='距上次 '+dd+' 天 · 周期 '+t.period+' 天';if(dd===t.period)cls+=' due';if(dd>t.period)cls+=' overdue';}
+    if(cycleShowAllNow&&!cycleIsVisible(t))cls+=' cycle-not-due';
+    cycleHtml+='<div class="'+cls+'"><div class="cycle-main" data-action="toggle-cycle" data-id="'+t.id+'"><div class="cycle-name"><span class="item-dot" style="background:'+(t.color||'#5261e8')+'"></span>'+esc(t.name)+'</div><div class="cycle-status">'+status+'</div></div>'+(sortMode==='cycle'?'<button class="sort-move" data-action="move-cycle" data-id="'+t.id+'" data-dir="-1" '+(idx===0?'disabled':'')+'>↑</button><button class="sort-move" data-action="move-cycle" data-id="'+t.id+'" data-dir="1" '+(idx===state.cycleTasks.length-1?'disabled':'')+'>↓</button>':'<button class="cycle-edit" data-action="edit-cycle" data-id="'+t.id+'">⋯</button>')+'</div>';
+  });
+  var waterList=water.map(function(w,i){return '<span class="record-chip water-chip">+'+esc(String(w))+' ml<button type="button" class="chip-x" data-action="delete-water" data-i="'+i+'" aria-label="删除这条饮水记录">×</button></span>';}).join('');
+  var poops=day.poop||[],lastPoop=lastPoopBefore(curDate),poopDist='';
+  if(poops.length){poopDist=(curDate===todayStr()?'今天':'当天')+' · '+poops.length+' 次';}else if(lastPoop){var dd=diffDays(curDate,lastPoop);poopDist='距上次排便 '+dd+' 天';}
+  var poopList=poops.map(function(p,i){var t=POOP_TYPES.filter(function(x){return x.v===p.type;})[0],a=POOP_AMOUNTS.filter(function(x){return x.v===p.amount;})[0],cls=['dry','normal','soft','loose','diarrhea'].indexOf(p.type)>=0?p.type:'normal';return '<span class="record-chip poop-chip poop-'+cls+'">'+(t?t.l:'未记录')+(a?'·'+a.l:'')+(p.note?'<span class="chip-note">'+esc(p.note)+'</span>':'')+'<button type="button" class="chip-x" data-action="delete-poop" data-i="'+i+'" aria-label="删除这条排便记录">×</button></span>';}).join('');
+  var sleep=day.sleep||{},st=parseTimeStr(sleep.start),en=parseTimeStr(sleep.end);
+  var sh=sleep.startH!==undefined?pad2(sleep.startH):(st?st.slice(0,2):''),sm=sleep.startM!==undefined?pad2(sleep.startM):(st?st.slice(3,5):'');
+  var eh=sleep.endH!==undefined?pad2(sleep.endH):(en?en.slice(0,2):''),em=sleep.endM!==undefined?pad2(sleep.endM):(en?en.slice(3,5):'');
+  var smins=calcSleepMinutes(sleep);
+  var tc=day.checkins||{};
+  var doneCount=state.dailyItems.filter(function(it){return isCheckinDone(tc[it.id]);}).length;
+  var dailyCountText=state.dailyItems.length?doneCount+'/'+state.dailyItems.length+' 已完成':'0 项';
+  var dailyHasRecords=dayHasDailyRecords(curDate);
+  var dailyHeader='<div class="fold-head daily-head" data-action="toggle-daily-collapse"><div class="fold-title">'+icon('daily')+'<span class="fold-label">日常打卡</span><span class="fold-count" id="dailyCountText">'+dailyCountText+'</span></div>'+foldCue(!dailyCollapsed)+'</div>';
+  var chkHtml='';
+  if(!dailyCollapsed){
+    if(dailyHasRecords&&!dailyShowAll){
+      chkHtml+='<div class="daily-summary">'+dailySummaryHtml(day)+'</div><div class="view-all-row"><button type="button" class="btn sm" data-action="toggle-daily-all">查看全部</button></div>';
+    }else{
+      chkHtml+='<div class="daily-body">';
+      chkHtml+='<div class="daily-tools">'+(state.dailyItems.length?'<button class="btn sm" data-action="toggle-sort" data-type="daily">'+(sortMode==='daily'?'完成':'排序')+'</button>':'')+'<button class="btn sm btn-add" data-action="add-item">＋ 添加</button></div>';
+      state.dailyItems.forEach(function(it){var c=tc[it.id]||{},done=isCheckinDone(c),val=(c.count!==undefined&&c.count!=='')?c.count:'',hasNote=!!(c.note&&c.note.trim()),idx=state.dailyItems.indexOf(it);chkHtml+='<div class="daily-row '+(done?'done':'')+'"><span class="daily-name"><span class="item-dot" style="background:'+dailyDisplayColor(it)+'"></span>'+esc(it.name)+'</span><input class="daily-count" type="number" inputmode="decimal" data-daily-count="'+it.id+'" value="'+esc(val)+'" placeholder="数"><span class="daily-unit">'+esc(it.unit||'')+'</span>'+(sortMode==='daily'?'<button class="sort-move" data-action="move-daily" data-id="'+it.id+'" data-dir="-1" '+(idx===0?'disabled':'')+'>↑</button><button class="sort-move" data-action="move-daily" data-id="'+it.id+'" data-dir="1" '+(idx===state.dailyItems.length-1?'disabled':'')+'>↓</button>':'<button class="note-dot '+(hasNote?'has-note':'')+'" data-action="open-note" data-id="'+it.id+'" aria-label="备注">'+svgIcon('note')+'</button><button class="cycle-edit" data-action="edit-item-btn" data-id="'+it.id+'">⋯</button>')+'</div>';});
+      if(dailyHasRecords)chkHtml+='<div class="view-all-row"><button type="button" class="btn sm" data-action="toggle-daily-all">只看已完成</button></div>';
+      chkHtml+='</div>';
+    }
+  }
+  var diaryHtml='';
+  state.dailyItems.forEach(function(it){var c=tc[it.id];if(c&&c.note&&c.note.trim())diaryHtml+='<div class="diary-item"><b>'+esc(it.name)+(c.count?'（'+esc(String(c.count))+esc(it.unit||'')+'）':'')+'：</b>'+esc(c.note)+'</div>';});
+  var pInfo=getPeriodInfo(curDate),pmarked=(state.periodDays||[]).indexOf(curDate)>=0;
+  var periodHtml='<div class="card period-card period-single'+(pmarked?' checked':'')+'" data-action="toggle-period" role="button" tabindex="0" aria-pressed="'+pmarked+'"><span class="period-title">'+icon('period')+'<span>月经</span></span><span class="period-elapsed">'+(pInfo.start?'距上次月经已过去 <b>'+pInfo.elapsed+'</b> 天':'还没有月经记录')+'</span>'+(pmarked?'<span class="period-tick">'+svgIcon('check')+'</span>':'')+'</div>';
+  var taken=medTakenCount(day),archivedMeds=state.meds.filter(function(m){return !m.active;});
+  var medHasRecords=dayHasMedRecords(curDate);
+  var medBody='';
+  if(medOpen&&medHasRecords&&!medShowAll){
+    medBody='<div class="med-summary">'+medSummaryHtml(day)+'</div><div class="view-all-row"><button type="button" class="btn sm" data-action="toggle-med-all">查看全部</button></div>';
+  }else if(medOpen){
+    var activeMeds=state.meds.filter(function(m){return m.active;}),ml=day.medLogs||{};
+    medBody='<div style="margin-top:8px">';
+    if(!activeMeds.length)medBody+='<div class="empty">还没有在吃的药</div>';
+    activeMeds.forEach(function(m){
+      var l=ml[m.id]||{m:false,n:false,e:false,note:''},cnt=medTimesCount(l);
+      medBody+='<div class="med-row"><div class="med-top"><span class="med-name">'+esc(m.name)+'</span><span class="muted">今日 '+cnt+' 次</span><span class="med-row-actions"><button class="btn sm" data-action="edit-med-name" data-id="'+esc(m.id)+'">改名</button><button class="btn sm" data-action="archive-med" data-id="'+esc(m.id)+'">移出</button></span></div><div class="med-times"><button class="med-time-btn '+(l.m?'on':'')+'" data-action="med-time" data-id="'+esc(m.id)+'" data-time="m">早</button><button class="med-time-btn '+(l.n?'on':'')+'" data-action="med-time" data-id="'+esc(m.id)+'" data-time="n">中</button><button class="med-time-btn '+(l.e?'on':'')+'" data-action="med-time" data-id="'+esc(m.id)+'" data-time="e">晚</button></div><input class="input" style="margin:0" placeholder="备注（感受/副作用）" data-med-note="'+esc(m.id)+'" value="'+esc(l.note||'')+'"></div>';
+    });
+    var pastNames=[];state.meds.forEach(function(m){if(pastNames.indexOf(m.name)<0)pastNames.push(m.name);});
+    medBody+='<div class="add-inline"><input class="input" id="newMedInput" list="medHistoryList" autocomplete="off" placeholder="添加药名（可从历史里选）" value="'+esc(newMedName)+'"><datalist id="medHistoryList">'+pastNames.map(function(n){return '<option value="'+esc(n)+'"></option>';}).join('')+'</datalist><button class="btn sm" data-action="add-med">添加</button></div>';
+    if(archivedMeds.length){medBody+='<div style="margin-top:8px"><button class="btn sm" data-action="toggle-archived">'+(showArchivedMeds?'收起历史药':'历史药 ('+archivedMeds.length+')')+'</button>';if(showArchivedMeds)archivedMeds.forEach(function(m){medBody+='<div class="med-archived-row"><span class="med-archived-name">'+esc(m.name)+'</span><button class="btn sm" data-action="restore-med" data-id="'+esc(m.id)+'">重新加入</button><button class="btn sm danger" data-action="delete-med" data-id="'+esc(m.id)+'">删除</button></div>';});medBody+='</div>';}
+    if(medHasRecords)medBody+='<div class="view-all-row"><button type="button" class="btn sm" data-action="toggle-med-all">只看已记录</button></div>';
+    medBody+='</div>';
+  }
+  var todayDocs=state.doctors.filter(function(d){return d.date===curDate;}),docHasRecords=todayDocs.length>0,docBody='';
+  if(docOpen){
+    if(docHasRecords&&!docShowAll){
+      docBody='<div class="doc-summary">';
+      todayDocs.forEach(function(d){docBody+='<div class="doc-item">'+docFieldsHtml(d)+'</div>';});
+      docBody+='</div><div class="view-all-row"><button type="button" class="btn sm" data-action="toggle-doc-all">查看全部</button></div>';
+    }else{
+      docBody='<div style="margin-top:8px">';
+      if(!todayDocs.length)docBody+='<div class="empty">今天没有看病记录</div>';
+      todayDocs.forEach(function(d){docBody+='<div class="doc-item">'+docFieldsHtml(d)+'<button class="del" data-action="del-doc" data-id="'+d.id+'">×</button></div>';});
+      docBody+='<button class="btn primary" data-action="open-doc-form">+ 记一次看病</button>';
+      if(docHasRecords)docBody+='<div class="view-all-row"><button type="button" class="btn sm" data-action="toggle-doc-all">只看已记录</button></div>';
+      docBody+='</div>';
+    }
+  }
+  var gratitude=day.gratitude||'',today=todayStr();
+  var moodHtml='<div class="mood-row" role="group" aria-label="今日心情">'+MOOD_OPTIONS.map(function(m){var on=day.mood===m.v;return '<button type="button" class="mood-btn'+(on?' selected':'')+'" style="--mood-color:'+m.color+'" data-action="set-mood" data-mood="'+m.v+'" aria-pressed="'+(on?'true':'false')+'" aria-label="'+m.l+'"><span class="mood-art">'+m.svg+'</span><span class="mood-label">'+m.l+'</span></button>';}).join('')+'</div>';
+  var modalHtml='';
+  if(editingCycle){modalHtml+='<div class="modal"><div class="modal-box"><div class="modal-title">'+(editingCycle==='new'?'添加周期任务':'编辑周期任务')+'</div><input class="input" id="cycleName" placeholder="名称（如：洗头）" value="'+esc(cycleDraft.name)+'"><input class="input" id="cyclePeriod" type="number" min="1" placeholder="周期天数" value="'+cycleDraft.period+'"><label class="chk-line"><input type="checkbox" id="cycleAlways" '+(cycleDraft.alwaysShow?'checked':'')+'> 一直显示（不受周期剩余天数限制）</label><div class="modal-actions">'+(editingCycle!=='new'?'<button class="btn danger" data-action="cycle-delete">删除</button>':'')+'<button class="btn" data-action="cycle-cancel">取消</button><button class="btn primary" data-action="cycle-save" style="width:auto;margin:0">保存</button></div></div></div>';}
+  if(editingItem){modalHtml+='<div class="modal"><div class="modal-box"><div class="modal-title">'+(editingItem==='new'?'添加日常打卡项':'编辑项目')+'</div><input class="input" id="itemName" placeholder="名称（如：维D / 读书 / 运动）" value="'+esc(itemDraft.name)+'"><input class="input" id="itemUnit" placeholder="单位（粒/页/分钟，可空）" value="'+esc(itemDraft.unit)+'"><div class="modal-actions">'+(editingItem!=='new'?'<button class="btn danger" data-action="item-delete">删除</button>':'')+'<button class="btn" data-action="item-cancel">取消</button><button class="btn primary" data-action="item-save" style="width:auto;margin:0">保存</button></div></div></div>';}
+  if(noteModal){var nit=state.dailyItems.filter(function(x){return x.id===noteModal.id;})[0],nc=(day.checkins||{})[noteModal.id]||{};modalHtml+='<div class="modal"><div class="modal-box"><div class="modal-title">'+esc(nit?nit.name:'备注')+' · 今日备注</div><textarea class="input" id="noteTextarea" rows="4" placeholder="写一两句感受/做了什么/体会">'+esc(nc.note||'')+'</textarea><div class="modal-actions"><button class="btn" data-action="note-clear">清空</button><button class="btn" data-action="note-cancel">取消</button><button class="btn primary" data-action="note-save" style="width:auto;margin:0">保存</button></div></div></div>';}
+  if(calPicker){modalHtml+='<div class="modal" data-action="close-cal"><div class="modal-box cal-modal"><div class="modal-title">选择日期</div><input class="input" type="month" id="calMonthPick" value="'+calPicker+'">'+renderCalendarMonth(calPicker)+'<div class="modal-actions"><button class="btn" data-action="close-cal">关闭</button></div></div></div>';}
+  if(docForm){modalHtml+='<div class="modal"><div class="modal-box"><div class="modal-title">记一次看病</div><label class="muted">日期</label><input class="input" type="date" id="docDate" value="'+docForm.date+'"><input class="input" id="docReason" placeholder="因为什么去医院（如：鼻塞、胃不舒服）" value="'+esc(docForm.reason)+'"><input class="input" id="docDuration" placeholder="症状持续了多久（如：3天、1周）" value="'+esc(docForm.duration)+'"><input class="input" id="docHospital" placeholder="医院 / 科室（可选）" value="'+esc(docForm.hospital)+'"><input class="input" id="docDiagnosis" placeholder="诊断（可选）" value="'+esc(docForm.diagnosis)+'"><input class="input" id="docMedsGiven" placeholder="开了什么药（可直接语音输入）" value="'+esc(docForm.medsGiven)+'"><input class="input" id="docNote" placeholder="备注（可选）" value="'+esc(docForm.note)+'"><div class="modal-actions"><button class="btn" data-action="doc-cancel">取消</button><button class="btn primary" data-action="doc-save" style="width:auto;margin:0">保存</button></div></div></div>';}
+  if(expiryForm){modalHtml+='<div class="modal"><div class="modal-box"><div class="modal-title">'+(expiryForm.mode==='new'?'添加物品':'修改物品')+'</div><label class="muted small">物品名称</label><input class="input" id="expiryName" placeholder="例如：护肤品、牛奶、退烧药" value="'+esc(expiryForm.name)+'"><label class="muted small">到期日期</label><input class="input" type="date" id="expiryDate" value="'+esc(expiryForm.expiry)+'"><label class="muted small">备注（可选）</label><textarea class="input" id="expiryNote" rows="3" placeholder="例如：需要冷藏">'+esc(expiryForm.note)+'</textarea><div class="modal-actions"><button class="btn" data-action="expiry-cancel">取消</button><button class="btn primary" data-action="expiry-save" style="width:auto;margin:0">'+(expiryForm.mode==='new'?'添加':'保存')+'</button></div></div></div>';}
+  modalHtml+=renderTodoModal();
+  if(expiryNoteModal){var enIt=state.expiryItems.filter(function(x){return x.id===expiryNoteModal.id;})[0]||{};modalHtml+='<div class="modal"><div class="modal-box"><div class="modal-title">'+esc(enIt.name||'物品')+' · 备注</div><textarea class="input" id="expiryNoteText" rows="3" placeholder="例如：需要冷藏">'+esc(enIt.note||'')+'</textarea><div class="modal-actions"><button class="btn" data-action="expiry-note-cancel">取消</button><button class="btn primary" data-action="expiry-note-save" style="width:auto;margin:0">保存</button></div></div></div>';}
+  if(medEdit){modalHtml+='<div class="modal"><div class="modal-box"><div class="modal-title">给药品改名</div><input class="input" id="medRenameInput" value="'+esc(medEdit.name)+'"><div class="modal-actions"><button class="btn" data-action="med-edit-cancel">取消</button><button class="btn primary" data-action="med-edit-save" style="width:auto;margin:0">保存</button></div></div></div>';}
+  var dateTitle=relDayNoun(curDate)+' · '+fmtDate(curDate);
+  return renderTopNotices()+'<div class="wrap">'+renderBackfillBar()
+  +'<div class="tip-card daily-quote" role="note"><button type="button" class="tip-next" data-action="next-tip">换一句'+svgIcon('refresh')+'</button><div class="tip-label"><span>每日一句</span></div><div class="quote-text">'+esc(tip.t)+'</div><span class="app-ver" aria-label="版本 V5.9.2">V5.9.2</span></div>'
+  +'<div class="date-row"><button type="button" class="date-step" data-action="prev-day" aria-label="前一天">'+svgIcon('left')+'</button><button type="button" class="date-jump" data-action="open-cal" aria-label="选择日期"><span class="date-title">'+dateTitle+'</span><span class="date-open">'+svgIcon('calendar')+'</span></button><button type="button" class="date-step" data-action="next-day" aria-label="后一天">'+svgIcon('right')+'</button></div>'
+  +renderWeekStrip(curDate)
+  +renderTodoCard()
+  +'<div class="card cycle-card"><div class="card-head">'+sectionTitle('cycle','周期任务')+'<div class="head-actions">'+(state.cycleTasks.length?'<button class="btn sm" data-action="toggle-cycle-all">'+(cycleShowAllNow?'收起全部':'全部任务 ('+state.cycleTasks.length+')')+'</button> ':'')+'<button class="btn sm" data-action="toggle-sort" data-type="cycle">'+(sortMode==='cycle'?'完成':'排序')+'</button> <button class="btn sm btn-add" data-action="add-cycle">＋ 添加</button></div></div>'+(cycleHtml||'<div class="empty">'+(state.cycleTasks.length?'现在没有到期的周期任务':'还没有周期任务')+'</div>')+'</div>'
+  +'<div class="card water-card"><div class="card-head">'+sectionTitle('water','饮水')+'<span class="big">已喝<b>'+waterTotal+'</b>ml</span></div><div class="btnrow"><button class="btn soft" data-action="water" data-amount="200">+200<small>ml</small></button><button class="btn soft" data-action="water" data-amount="300">+300<small>ml</small></button><button class="btn soft" data-action="water" data-amount="500">+500<small>ml</small></button><button class="btn soft" data-action="water-custom">自定义</button></div>'+(waterList?'<div class="record-chips">'+waterList+'</div>':'')+'</div>'
+  +'<div class="card poop-card"><div class="card-head">'+sectionTitle('poop','排便')+'<span class="head-note">'+poopDist+'</span></div><div class="chips poop-choice-row"><span class="chips-label">状态</span>'+POOP_TYPES.map(function(t){return '<button class="chip '+(poopDraft.type===t.v?'active':'')+'" data-action="poop-type" data-val="'+t.v+'">'+t.l+'</button>';}).join('')+'</div><div class="chips poop-choice-row"><span class="chips-label">量</span>'+POOP_AMOUNTS.map(function(a){return '<button class="chip '+(poopDraft.amount===a.v?'active':'')+'" data-action="poop-amount" data-val="'+a.v+'">'+a.l+'</button>';}).join('')+'</div><div class="poop-add-row"><input class="input" placeholder="备注（可选）" data-poop-note value="'+esc(poopDraft.note||'')+'"><button class="btn primary" data-action="add-poop">记录一次</button></div>'+(poopList?'<div class="record-chips poop-chips">'+poopList+'</div>':'')+'</div>'
+  +'<div class="card sleep-card"><div class="card-head">'+sectionTitle('sleep','睡眠')+'</div><div class="sleep-box"><div class="sleep-left"><div class="sleep-row"><label>入睡</label><input class="t-in" type="text" inputmode="numeric" maxlength="2" data-sleep-h="start" value="'+sh+'" placeholder="时"><span class="t-sep">:</span><input class="t-in" type="text" inputmode="numeric" maxlength="2" data-sleep-m="start" value="'+sm+'" placeholder="分"></div><div class="sleep-row"><label>起床</label><input class="t-in" type="text" inputmode="numeric" maxlength="2" data-sleep-h="end" value="'+eh+'" placeholder="时"><span class="t-sep">:</span><input class="t-in" type="text" inputmode="numeric" maxlength="2" data-sleep-m="end" value="'+em+'" placeholder="分"></div></div><div class="sleep-right" id="sleepDurRight">'+(smins!==null?sleepStr(smins):'')+'</div></div></div>'
+  +'<div class="card daily-card">'+dailyHeader+chkHtml+'</div>'
+  +periodHtml
+  +'<div class="card med-card"><div class="fold-head" data-action="toggle-med"><div class="fold-title">'+icon('med')+'<span class="fold-label">吃药</span>'+(taken>0?'<span class="fold-count">今日 '+taken+' 种</span>':'')+'</div>'+foldCue(medOpen)+'</div>'+medBody+'</div>'
+  +'<div class="card doc-card"><div class="fold-head" data-action="toggle-doc"><div class="fold-title">'+icon('doc')+'<span class="fold-label">看病</span>'+(todayDocs.length>0?'<span class="fold-count warn-count">今日 '+todayDocs.length+' 条</span>':'')+'</div>'+foldCue(docOpen)+'</div>'+docBody+'</div>'
+  +renderExpiryCard()
+  +'<div class="card gratitude-card"><div class="card-head">'+sectionTitle('mood','今日心情 / 小日记')+'</div>'+moodHtml+(diaryHtml?'<div class="diary-list">'+diaryHtml+'</div>':'<div class="muted small" style="margin-bottom:6px">打卡项写的备注会自动汇总到这里</div>')+'<textarea class="input" rows="2" placeholder="今天一件小好事 / 整体感悟（可写可不写）" data-gratitude>'+esc(gratitude)+'</textarea></div>'
+  +'</div>'+modalHtml;
+}
+
+function renderModals(){
+  var m='';
+  if(pendingConfirm){m+='<div class="modal"><div class="modal-box"><div class="modal-title">'+esc(pendingConfirm.title)+'</div><div class="modal-msg">'+esc(pendingConfirm.msg)+'</div><div class="modal-actions"><button class="btn" data-action="confirm-cancel">取消</button><button class="btn primary" data-action="confirm-ok" style="width:auto;margin:0">'+esc(pendingConfirm.okLabel||'删除')+'</button></div></div></div>';}
+  return m;
+}
+
+function getSummaryDays(){
+  if(summaryMode==='week'){var mon=getMonday(curDate),arr=[];for(var i=0;i<7;i++)arr.push(dateAdd(mon,i));return{label:'本周',days:arr,start:mon,end:dateAdd(mon,6),monthFlag:false};}
+  var p=curMonth.split('-'),y=+p[0],m=+p[1],ld=new Date(y,m,0).getDate(),arr2=[];for(var j=1;j<=ld;j++)arr2.push(curMonth+'-'+pad2(j));
+  return{label:'本月',days:arr2,start:curMonth+'-01',end:curMonth+'-'+pad2(ld),monthFlag:true};
+}
+
+function renderHabitMatrix(days){
+  if(!state.dailyItems.length)return '<div class="empty">还没有日常打卡项</div>';
+  var today=todayStr(),n=days.length,gstyle=' style="grid-template-columns:repeat('+n+',minmax(0,1fr))"',axis='',rows='';
+  for(var i=0;i<n;i++){var dn=i+1;axis+='<span>'+(dn===1||dn===n||(dn%5===0&&n-dn>=3)?dn:'')+'</span>';}
+  state.dailyItems.forEach(function(it){
+    var col=dailyDisplayColor(it),cells='',count=0,best=0,run=0;
+    days.forEach(function(ds){
+      var c=((state.days[ds]||{}).checkins||{})[it.id],done=isCheckinDone(c);
+      if(done){count++;run++;if(run>best)best=run;}else run=0;
+      var future=ds>today,missed=!done&&!future,tip=fmtDate(ds)+' · '+it.name+' · '+(done?'已完成':future?'未来':'未完成');
+      cells+='<span class="habit-day'+(done?' done':'')+(missed?' missed':'')+(future?' future':'')+(ds===today?' is-today':'')+'" style="--habit-color:'+col+'" data-action="jump-day" data-date="'+ds+'" title="'+esc(tip)+'" aria-label="'+esc(tip)+'"></span>';
+    });
+    rows+='<div class="habit-item"><div class="habit-meta"><span class="habit-name"><i class="habit-dot" style="background:'+col+'"></i>'+esc(it.name)+'</span><span class="habit-stat"><b>'+count+'</b> 天 · 最长连续 <b>'+best+'</b> 天</span></div><div class="habit-grid"'+gstyle+'>'+cells+'</div></div>';
+  });
+  return '<div class="habit-axis"'+gstyle+' aria-hidden="true">'+axis+'</div>'+rows;
+}
+function weekRangeLabel(mon){
+  var sun=dateAdd(mon,6),a=mon.split('-').map(Number),b=sun.split('-').map(Number);
+  if(a[0]!==b[0])return a[0]+'年'+a[1]+'月'+a[2]+'日–'+b[0]+'年'+b[1]+'月'+b[2]+'日';
+  return a[1]+'月'+a[2]+'日–'+b[1]+'月'+b[2]+'日';
+}
+function renderWaterWeekCard(){
+  var start=waterWeekStart||getMonday(todayStr()),today=todayStr(),days=[],totals=[],maxMl=0,n=0,total=0,cols='';
+  for(var i=0;i<7;i++){var ds=dateAdd(start,i),ml=waterTotalForDate(ds);days.push(ds);totals.push(ml);if(ml>maxMl)maxMl=ml;if(ml>0){n++;total+=ml;}}
+  var wds=['周一','周二','周三','周四','周五','周六','周日'];
+  for(var j=0;j<7;j++){
+    var ds2=days[j],v=totals[j],future=ds2>today,h=v>0&&maxMl>0?Math.round(v/maxMl*56):0;
+    cols+='<div class="ww-col'+(ds2===today?' is-today':'')+(future?' future':'')+'"><span class="ww-amt">'+(v>0?v+'ml':'')+'</span><div class="ww-area"><span class="ww-bar" style="height:'+h+'px"></span></div><span class="ww-wd">'+wds[j]+'</span><span class="ww-date">'+(+ds2.slice(8,10))+'</span></div>';
+  }
+  return '<div class="water-week-nav"><button type="button" class="water-week-step" data-action="water-week-prev" aria-label="上一周">'+svgIcon('left')+'</button><span class="water-week-range">'+weekRangeLabel(start)+'</span><button type="button" class="water-week-step" data-action="water-week-next" aria-label="下一周">'+svgIcon('right')+'</button></div><div class="water-week-chart">'+cols+'</div><div class="water-week-foot">本周已记 <b>'+n+'</b> 天 · 日均 <b>'+(n?Math.round(total/n):'—')+'</b> ml</div>';
+}
+function renderSummary(){
+  var info=getSummaryDays(),days=info.days,start=info.start,end=info.end;
+  var activeDays=days.filter(function(d){return state.days[d];});
+  var looseDays=0,dryDays=0,normalDays=0,poopDays=0;
+  activeDays.forEach(function(d){var p=state.days[d].poop||[];if(!p.length)return;poopDays++;var ts=p.map(function(x){return x.type;});if(ts.indexOf('diarrhea')>=0||ts.indexOf('loose')>=0)looseDays++;else if(ts.indexOf('dry')>=0)dryDays++;else normalDays++;});
+  var sleepDays=0,sleepMins=0,sleepGoodDays=0;
+  activeDays.forEach(function(d){var q=sleepQualityOf(state.days[d].sleep);if(q){sleepDays++;sleepMins+=q.mins;if(q.score>=2)sleepGoodDays++;}});
+  var sleepAvg=sleepDays?Math.round(sleepMins/sleepDays):0;
+  var calHtml=renderCalendarMonth(curMonth);
+  var habitHtml=renderHabitMatrix(days);
+  var totalDays=days.length;
+  return '<div class="wrap">'
+  +'<div class="page-heading summary-heading"><h1>本月总结</h1></div>'
+  +'<div class="month-bar"><span class="month-label">'+svgIcon('calendar')+'<span>回顾月份</span></span><div class="month-nav"><button type="button" class="month-step" data-action="prev-month" aria-label="上个月">'+svgIcon('left')+'</button><input class="month-input" type="month" value="'+curMonth+'" data-month-input aria-label="选择总结月份"><button type="button" class="month-step" data-action="next-month" aria-label="下个月">'+svgIcon('right')+'</button></div></div>'
+  +'<div class="card summary-cal-card"><div class="card-head">'+sectionTitle('calendar','月历打卡表')+'</div>'+calHtml+'</div>'
+  +'<div class="card habit-card"><div class="card-head">'+sectionTitle('daily','日常打卡表')+'<div class="habit-legend"><span><i class="hl-done"></i>已完成</span><span><i class="hl-miss"></i>未完成</span><span><i class="hl-future"></i>未来</span></div></div>'+habitHtml+'</div>'
+  +'<div class="card water-week-card"><div class="card-head">'+sectionTitle('water','本周饮水')+'</div>'+renderWaterWeekCard()+'</div>'
+  +'<div class="card sleep-card summary-sleep"><div class="card-head">'+sectionTitle('sleep','睡眠柱状图')+'<div class="sleep-stats"><span>'+(sleepAvg?'平均 '+sleepStr(sleepAvg):'平均 —')+'</span><span class="sleep-ach">已达标 '+sleepGoodDays+' 天</span></div></div><canvas id="sleepChart" height="260"></canvas></div>'
+  +'<div class="card poop-card"><div class="card-head">'+sectionTitle('poop','排便统计')+'<span class="poop-total"><b>'+poopDays+'</b><span class="den">/'+totalDays+'天</span></span></div><div class="poop-3"><div class="poop-mini poop-mini-dry"><span class="k">干</span><b>'+dryDays+'天</b></div><div class="poop-mini poop-mini-normal"><span class="k">正常</span><b>'+normalDays+'天</b></div><div class="poop-mini poop-mini-loose"><span class="k">拉肚子</span><b>'+looseDays+'天</b></div></div></div>'
+  +'</div>';
+}
+
+function renderDailyBars(days){
+  if(!state.dailyItems.length)return '<div class="empty">还没有日常打卡项</div>';
+  var today=todayStr(),html='';
+  state.dailyItems.forEach(function(it){
+    var dc=0,bars='',col=it.color||'#5261e8';
+    days.forEach(function(ds){
+      var c=((state.days[ds]||{}).checkins||{})[it.id],done=isCheckinDone(c);if(done)dc++;
+      var cls='dg-bar'+(done?' done':'')+(!done&&ds>today?' future':'');
+      bars+='<span class="'+cls+'" title="'+(+ds.slice(8,10))+'日：'+(done?'已完成':'未完成')+'"'+(done?' style="background:'+col+'"':'')+'></span>';
+    });
+    html+='<div class="dg-row"><span class="dg-name"><span class="item-dot" style="background:'+col+'"></span>'+esc(it.name)+'</span><div class="dg-bars">'+bars+'</div><span class="dg-stat"><b>'+dc+'</b>/'+days.length+'天</span></div>';
+  });
+  return html;
+}
+
+function renderSettings(){
+  var bStatus='';
+  if(!state.lastBackupAt){bStatus='<div class="backup-status warn">还没有备份过，建议现在导出一份。</div>';}
+  else{var bDays=Math.max(0,Math.floor((Date.now()-state.lastBackupAt)/86400000));var bd=new Date(state.lastBackupAt);var bDate=(bd.getMonth()+1)+'月'+bd.getDate()+'日';bStatus='<div class="backup-status'+(bDays>=30?' warn':'')+'">距离上次备份：'+bDays+' 天（'+bDate+'）'+(bDays>=30?'，建议现在再导出一份。':'')+'</div>';}
+  return '<div class="wrap">'
+  +'<div class="page-heading"><div class="eyebrow">仅保存在此设备</div><h1>设置</h1><p class="page-sub">随时导出备份，让记录更安心。</p></div>'
+  +'<div class="card backup-card"><div class="card-head">'+sectionTitle('backup','数据备份')+'</div>'
+  +'<div class="btnrow"><button class="btn soft" data-action="export">'+svgIcon('export')+'导出数据</button><button class="btn soft" data-action="import">'+svgIcon('import')+'导入数据</button></div>'
+  +'<button class="btn danger-btn" data-action="clear">清除所有数据</button>'+bStatus
+  +'<div class="muted small" style="margin-top:8px">数据只存在这台手机浏览器里，换手机或清缓存会丢。建议每月导出一次备份。</div></div>'
+  +'</div>';
+}
+
+function renderApp(){
+  if(state)syncDailyTip();
+  var app=document.getElementById('app'),html='';
+  if(tab==='today')html=renderToday();
+  else if(tab==='summary')html=renderSummary();
+  else html=renderSettings();
+  document.body.classList.toggle('backfill-mode',tab==='today'&&curDate!==todayStr());
+  app.innerHTML=html+renderNavbar()+renderModals();
+  if(tab==='summary')requestAnimationFrame(drawCharts);
+}
+
+function exportData(){state.lastBackupAt=Date.now();save();var blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='打卡备份_'+todayStr()+'.json';document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);showToast('已导出备份');if(tab==='settings')renderApp();}
+function importData(){var input=document.createElement('input');input.type='file';input.accept='.json,application/json';input.onchange=function(){var f=input.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){try{var data=JSON.parse(rd.result);if(data&&data.days){askConfirm('导入数据','导入会覆盖当前数据，确定吗？',function(){state=normalizeData(data);save();pendingConfirm=null;syncPanelsForDate();renderApp();showToast('导入成功');});}else showToast('文件格式不对');}catch(e){showToast('读取失败：'+e.message);}};rd.readAsText(f);};input.click();}
+function rrect(ctx,x,y,w,h,r){if(w<=0||h<=0)return;r=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function drawCharts(){var info=getSummaryDays();drawSleepChart(info.days);}
+function drawXLabels(ctx,days,pad,cw,H,isWeek){
+  var gap=cw/days.length;ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--muted').trim()||'#6b7280';ctx.font='10px sans-serif';ctx.textAlign='center';
+  if(isWeek){days.forEach(function(d,i){ctx.fillText(String(dayOfMonth(d)),pad.l+gap*i+gap/2,H-4);});return;}
+  var n=days.length,idxs=[0,4,9,14,19,24,n-1];
+  idxs=idxs.filter(function(v,i,a){return v<n&&a.indexOf(v)===i;});
+  if(idxs.length>=2&&idxs[idxs.length-1]-idxs[idxs.length-2]<3)idxs.splice(idxs.length-2,1);
+  idxs.forEach(function(i,k){ctx.textAlign=k===0?'left':k===idxs.length-1?'right':'center';var x=k===0?pad.l:k===idxs.length-1?pad.l+cw:pad.l+gap*i+gap/2;ctx.fillText(String(dayOfMonth(days[i])),x,H-4);});
+}
+function drawSleepChart(days){
+  var cv=document.getElementById('sleepChart');if(!cv)return;var ctx=cv.getContext('2d'),dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=260;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+  var pad={l:44,r:10,t:10,b:20},cw=W-pad.l-pad.r,ch=H-pad.t-pad.b,span=960;
+  var line=getComputedStyle(document.documentElement).getPropertyValue('--line').trim()||'#e5e7eb',muted=getComputedStyle(document.documentElement).getPropertyValue('--muted').trim()||'#6b7280';
+  ctx.strokeStyle=line;ctx.lineWidth=1;
+  for(var i=0;i<=16;i+=2){var yy=pad.t+ch*i/16;ctx.beginPath();ctx.moveTo(pad.l,yy);ctx.lineTo(W-pad.r,yy);ctx.stroke();}
+  ctx.fillStyle=muted;ctx.font='10px sans-serif';ctx.textAlign='right';
+  for(var i2=0;i2<=16;i2+=2)ctx.fillText(((21+i2)%24)+'点',pad.l-5,pad.t+ch*i2/16+3);
+  // 目标辅助线：23:00 入睡、08:00 起床（暖橙色虚线）
+  var y23=pad.t+ch*(120/span),y8=pad.t+ch*(660/span);
+  ctx.save();ctx.setLineDash([5,4]);ctx.strokeStyle='#e09145';ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(pad.l,y23);ctx.lineTo(W-pad.r,y23);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(pad.l,y8);ctx.lineTo(W-pad.r,y8);ctx.stroke();
+  ctx.restore();
+  ctx.fillStyle='#e09145';ctx.font='9px sans-serif';ctx.textAlign='right';
+  ctx.fillText('23:00',W-pad.r-2,y23-3);
+  ctx.fillText('08:00',W-pad.r-2,y8-3);
+  var gap=cw/days.length,bw=Math.max(4,gap*.58);
+  days.forEach(function(d,i){
+    var s=(state.days[d]||{}).sleep;if(!s||!s.start||!s.end)return;
+    var q=sleepQualityOf(s);if(!q)return;
+    var st=parseTimeStr(s.start),en=parseTimeStr(s.end);if(!st||!en)return;
+    var a=st.split(':').map(Number),b=en.split(':').map(Number);
+    var sOff=Math.max(0,Math.min(span,sleepOff(a[0],a[1]))),eOff=Math.max(0,Math.min(span,sleepOff(b[0],b[1])));
+    if(sleepOff(b[0],b[1])<0)eOff=0;if(eOff<=sOff)return;
+    var x=pad.l+gap*i+(gap-bw)/2,y1=pad.t+ch*(sOff/span),y2=pad.t+ch*(eOff/span);
+    ctx.fillStyle=q.score===3?'#10b981':q.score===2?'#f59e0b':'#6b9bd1';
+    rrect(ctx,x,y1,bw,Math.max(2,y2-y1),2);ctx.fill();
+  });
+  drawXLabels(ctx,days,pad,cw,H,days.length<=7);
+}
+function clearLP(){if(longPressTimer){clearTimeout(longPressTimer);longPressTimer=null;}if(longPressTarget){longPressTarget.classList.remove('pressing');longPressTarget=null;}}
+function commitSleepField(t,raw){
+  var isH=t.hasAttribute('data-sleep-h'),part=isH?t.getAttribute('data-sleep-h'):t.getAttribute('data-sleep-m');
+  var dayS=ensureDay(curDate);if(!dayS.sleep)dayS.sleep={};
+  if(raw==='')delete dayS.sleep[part+(isH?'H':'M')];else{var v=parseInt(raw,10);if(isH)v=Math.max(0,Math.min(23,v));else v=Math.max(0,Math.min(59,v));dayS.sleep[part+(isH?'H':'M')]=v;}
+  var sl=dayS.sleep;
+  if(sl.startH!==undefined&&sl.startM!==undefined)sl.start=pad2(sl.startH)+':'+pad2(sl.startM);else delete sl.start;
+  if(sl.endH!==undefined&&sl.endM!==undefined)sl.end=pad2(sl.endH)+':'+pad2(sl.endM);else delete sl.end;
+  save();
+  var right=document.getElementById('sleepDurRight');
+  if(right){var mm=calcSleepMinutes(sl);right.innerHTML=mm!==null?sleepStr(mm):'';}
+  return {isH:isH,part:part,sl:sl};
+}
+function settleSleepField(t,info){
+  var complete=info.sl[info.part+'H']!==undefined&&info.sl[info.part+'M']!==undefined;
+  if(complete){t.blur();return;}
+  if(info.isH){var next=document.querySelector('.t-in[data-sleep-m="'+info.part+'"]');if(next){next.focus();next.select();}}
+}
+document.getElementById('app').addEventListener('pointerdown',function(e){
+  var li=e.target.closest('[data-longpress]');if(!li)return;
+  longPressFired=false;longPressTarget=li;longPressStartX=e.clientX||0;longPressStartY=e.clientY||0;li.classList.add('pressing');
+  longPressTimer=setTimeout(function(){
+    longPressFired=true;var type=li.getAttribute('data-longpress'),i=Number(li.dataset.i);clearLP();
+    if(type==='water'){askConfirm('删除饮水记录','确定删除这条饮水记录吗？',function(){var day=ensureDay(curDate);day.water.splice(i,1);save();pendingConfirm=null;renderApp();showToast('已删除');});}
+    else if(type==='poop'){askConfirm('删除排便记录','确定删除这条排便记录吗？',function(){var day=ensureDay(curDate);day.poop.splice(i,1);save();pendingConfirm=null;renderApp();showToast('已删除');});}
+  },650);
+});
+document.getElementById('app').addEventListener('pointerup',clearLP);
+document.getElementById('app').addEventListener('pointercancel',clearLP);
+document.getElementById('app').addEventListener('pointermove',function(e){if(!longPressTarget)return;if(Math.abs((e.clientX||0)-longPressStartX)>12||Math.abs((e.clientY||0)-longPressStartY)>12)clearLP();});
+document.getElementById('app').addEventListener('click',function(e){
+  if(longPressFired){longPressFired=false;e.preventDefault();return;}
+  var el=e.target.closest('[data-action]');if(!el)return;var a=el.dataset.action;
+  switch(a){
+    case 'tab':tab=el.dataset.tab;sortMode=null;if(tab==='summary')waterWeekStart=getMonday(todayStr());if(tab==='today')syncPanelsForDate();renderApp();window.scrollTo(0,0);break;
+    case 'go-today':curDate=todayStr();syncPanelsForDate();renderApp();window.scrollTo(0,0);break;
+    case 'prev-day':curDate=dateAdd(curDate,-1);syncPanelsForDate();renderApp();break;
+    case 'next-day':curDate=dateAdd(curDate,1);syncPanelsForDate();renderApp();break;
+    case 'next-tip':{tipIndex=pickRandomTip(tipIndex);state.tipIndex=tipIndex;state.tipDate=todayStr();save();renderApp();break;}
+    case 'prev-week':curDate=dateAdd(curDate,-7);syncPanelsForDate();renderApp();break;
+    case 'next-week':curDate=dateAdd(curDate,7);syncPanelsForDate();renderApp();break;
+    case 'pick-day':curDate=el.dataset.date;syncPanelsForDate();renderApp();break;
+    case 'open-cal':calPicker=curDate.slice(0,7);renderApp();break;
+    case 'pick-cal-day':curDate=el.dataset.date;calPicker=null;syncPanelsForDate();renderApp();break;
+    case 'close-cal':if(e.target===el||el.tagName==='BUTTON'){calPicker=null;renderApp();}break;
+    case 'toggle-cycle-all':cycleShowAll=!cycleShowAll;renderApp();break;
+    case 'summary-mode':summaryMode=el.dataset.mode;renderApp();break;
+    case 'water-week-prev':waterWeekStart=dateAdd(waterWeekStart||getMonday(todayStr()),-7);renderApp();break;
+    case 'water-week-next':waterWeekStart=dateAdd(waterWeekStart||getMonday(todayStr()),7);renderApp();break;
+    case 'prev-month':case 'next-month':{var mp=curMonth.split('-').map(Number),md=new Date(mp[0],mp[1]-1+(a==='next-month'?1:-1),1);curMonth=md.getFullYear()+'-'+pad2(md.getMonth()+1);renderApp();break;}
+    case 'confirm-ok':{var fn=pendingConfirm&&pendingConfirm.onOk;pendingConfirm=null;renderApp();if(fn)fn();break;}
+    case 'confirm-cancel':pendingConfirm=null;renderApp();break;
+    case 'water':{var day=ensureDay(curDate);if(!day.water)day.water=[];day.water.push(Number(el.dataset.amount));save();renderApp();showToast('已记录饮水');break;}
+    case 'water-custom':{var v=prompt('输入饮水量(ml)');if(v&&!isNaN(Number(v))&&Number(v)>0){var day2=ensureDay(curDate);if(!day2.water)day2.water=[];day2.water.push(Number(v));save();renderApp();showToast('已记录饮水');}break;}
+    case 'delete-water':{var dwI=Number(el.dataset.i),dwDay=ensureDay(curDate),dwArr=dwDay.water||[];if(!dwArr[dwI])break;var dwVal=dwArr[dwI];askConfirm('删除饮水记录','删除“'+dwVal+' ml”这条记录？',function(){dwDay.water.splice(dwI,1);save();renderApp();showToast('已删除');},'删除');break;}
+    case 'delete-poop':{var dpI=Number(el.dataset.i),dpDay=ensureDay(curDate),dpArr=dpDay.poop||[];if(!dpArr[dpI])break;askConfirm('删除排便记录','删除这条排便记录？',function(){dpDay.poop.splice(dpI,1);save();renderApp();showToast('已删除');},'删除');break;}
+    case 'poop-type':poopDraft.type=el.dataset.val;renderApp();break;
+    case 'poop-amount':poopDraft.amount=el.dataset.val;renderApp();break;
+    case 'set-mood':{var moodDay=ensureDay(curDate);if(moodDay.mood===el.dataset.mood)delete moodDay.mood;else moodDay.mood=el.dataset.mood;save();renderApp();break;}
+    case 'add-poop':{var day3=ensureDay(curDate);if(!day3.poop)day3.poop=[];day3.poop.push({type:poopDraft.type,amount:poopDraft.amount,note:poopDraft.note});poopDraft={type:'normal',amount:'normal',note:''};save();renderApp();showToast('已记录排便');break;}
+    case 'toggle-period':{if(!Array.isArray(state.periodDays))state.periodDays=[];var pDay=curDate,pi=state.periodDays.indexOf(pDay);if(pi>=0){askConfirm('取消月经打卡','确定取消 '+fmtDate(pDay)+' 的月经记录吗？',function(){var qi=state.periodDays.indexOf(pDay);if(qi>=0){state.periodDays.splice(qi,1);save();renderApp();showToast('已取消月经打卡');}},'确认取消');}else{askConfirm('记录月经','确定把 '+fmtDate(pDay)+' 标记为月经日吗？',function(){if(!Array.isArray(state.periodDays))state.periodDays=[];if(state.periodDays.indexOf(pDay)<0){state.periodDays.push(pDay);state.periodDays=normalizePeriodDays(state.periodDays);save();renderApp();showToast('已记录月经打卡');}},'确认记录');}break;}
+    case 'toggle-cycle':toggleCycle(el.dataset.id,curDate);renderApp();break;
+    case 'toggle-sort':sortMode=sortMode===el.dataset.type?null:el.dataset.type;renderApp();break;
+    case 'move-cycle':{var id=el.dataset.id,dir=Number(el.dataset.dir),arr=state.cycleTasks,i=arr.findIndex(function(x){return x.id===id;}),j=i+dir;if(i>=0&&j>=0&&j<arr.length){var tmp=arr[i];arr[i]=arr[j];arr[j]=tmp;save();renderApp();}break;}
+    case 'move-daily':{var id2=el.dataset.id,dir2=Number(el.dataset.dir),arr2=state.dailyItems,i2=arr2.findIndex(function(x){return x.id===id2;}),j2=i2+dir2;if(i2>=0&&j2>=0&&j2<arr2.length){var tmp2=arr2[i2];arr2[i2]=arr2[j2];arr2[j2]=tmp2;save();renderApp();}break;}
+    case 'toggle-daily-all':dailyShowAll=!dailyShowAll;renderApp();break;
+    case 'toggle-daily-collapse':if(dailyCollapsed){dailyCollapsed=false;dailyShowAll=!dayHasDailyRecords(curDate);}else{dailyCollapsed=true;dailyShowAll=false;}renderApp();break;
+    case 'add-cycle':editingCycle='new';cycleDraft={name:'',period:3,alwaysShow:false};renderApp();break;
+    case 'edit-cycle':{var t=state.cycleTasks.filter(function(x){return x.id===el.dataset.id;})[0];if(t){editingCycle=t.id;cycleDraft={name:t.name,period:t.period,alwaysShow:!!t.alwaysShow};renderApp();}break;}
+    case 'cycle-save':{var n=(document.getElementById('cycleName')?.value||'').trim(),p=parseInt(document.getElementById('cyclePeriod')?.value||'0',10),cAlways=!!document.getElementById('cycleAlways')?.checked;if(!n||!p||p<1){showToast('请填名称和周期天数');break;}if(editingCycle==='new')state.cycleTasks.push({id:'c'+Date.now(),name:n,period:p,color:getNextItemColor(),alwaysShow:cAlways});else{var t2=state.cycleTasks.filter(function(x){return x.id===editingCycle;})[0];if(t2){t2.name=n;t2.period=p;t2.alwaysShow=cAlways;}}editingCycle=null;save();renderApp();showToast('已保存');break;}
+    case 'cycle-cancel':editingCycle=null;renderApp();break;
+    case 'cycle-delete':askConfirm('删除周期任务','删除这个周期任务？历史记录会保留但不再显示。',function(){state.cycleTasks=state.cycleTasks.filter(function(x){return x.id!==editingCycle;});editingCycle=null;save();renderApp();showToast('已删除');});break;
+    case 'add-item':editingItem='new';itemDraft={name:'',unit:''};renderApp();break;
+    case 'edit-item-btn':{var it=state.dailyItems.filter(function(x){return x.id===el.dataset.id;})[0];if(it){editingItem=it.id;itemDraft={name:it.name,unit:it.unit||''};renderApp();}break;}
+    case 'item-save':{var n2=(document.getElementById('itemName')?.value||'').trim(),u=(document.getElementById('itemUnit')?.value||'').trim();if(!n2){showToast('请填名称');break;}if(editingItem==='new')state.dailyItems.push({id:'d'+Date.now(),name:n2,unit:u,color:getNextDailyColor()});else{var it2=state.dailyItems.filter(function(x){return x.id===editingItem;})[0];if(it2){it2.name=n2;it2.unit=u;}}editingItem=null;save();renderApp();showToast('已保存');break;}
+    case 'item-cancel':editingItem=null;renderApp();break;
+    case 'item-delete':askConfirm('删除打卡项','删除这个打卡项？历史记录会保留但不再显示。',function(){state.dailyItems=state.dailyItems.filter(function(x){return x.id!==editingItem;});editingItem=null;save();renderApp();showToast('已删除');});break;
+    case 'open-note':noteModal={id:el.dataset.id};renderApp();break;
+    case 'note-cancel':noteModal=null;renderApp();break;
+    case 'note-clear':{var ta=document.getElementById('noteTextarea');if(ta)ta.value='';break;}
+    case 'note-save':{if(!noteModal)break;var ta2=document.getElementById('noteTextarea'),text=ta2?ta2.value.trim():'',day4=ensureDay(curDate);if(!day4.checkins)day4.checkins={};var id3=noteModal.id;if(!day4.checkins[id3])day4.checkins[id3]={done:false,count:'',note:''};day4.checkins[id3].note=text;noteModal=null;save();renderApp();showToast('备注已保存');break;}
+    case 'toggle-med-all':medShowAll=!medShowAll;renderApp();break;
+    case 'toggle-med':if(medOpen){medOpen=false;medShowAll=false;}else{medOpen=true;medShowAll=!dayHasMedRecords(curDate);}renderApp();break;
+    case 'add-med':{var inp=document.getElementById('newMedInput')||document.getElementById('newMedInput2'),n3=(inp?.value||newMedName||'').trim();if(!n3){showToast('请先填药名');break;}var existingMed=state.meds.filter(function(x){return x.name===n3;})[0];if(existingMed){existingMed.active=true;}else{state.meds.push({id:'m'+Date.now(),name:n3,active:true});}newMedName='';save();renderApp();showToast(existingMed?'已重新加入':'已添加');break;}
+    case 'archive-med':{var m=state.meds.filter(function(x){return x.id===el.dataset.id;})[0];if(m){m.active=false;save();renderApp();showToast('已移出');}break;}
+    case 'restore-med':{var m2=state.meds.filter(function(x){return x.id===el.dataset.id;})[0];if(m2){m2.active=true;save();renderApp();showToast('已重新加入');}break;}
+    case 'edit-med-name':{var me=state.meds.filter(function(x){return x.id===el.dataset.id;})[0];if(me){medEdit={id:me.id,name:me.name};renderApp();}break;}
+    case 'med-edit-cancel':medEdit=null;renderApp();break;
+    case 'med-edit-save':{if(!medEdit)break;var ne=(document.getElementById('medRenameInput')?.value||'').trim();if(!ne){showToast('请填写药名');break;}var mt=state.meds.filter(function(x){return x.id===medEdit.id;})[0];if(mt)mt.name=ne;medEdit=null;save();renderApp();showToast('已改名');break;}
+    case 'delete-med':{var dm=state.meds.filter(function(x){return x.id===el.dataset.id;})[0];if(!dm)break;askConfirm('删除历史药','删除「'+dm.name+'」会同时删除它在所有日期里的服药记录，确定吗？',function(){state.meds=state.meds.filter(function(x){return x.id!==dm.id;});Object.keys(state.days).forEach(function(dk){if(state.days[dk].medLogs)delete state.days[dk].medLogs[dm.id];});save();renderApp();showToast('已删除');},'删除');break;}
+    case 'toggle-archived':showArchivedMeds=!showArchivedMeds;renderApp();break;
+    case 'med-time':{var day5=ensureDay(curDate);if(!day5.medLogs)day5.medLogs={};var id4=el.dataset.id,tm=el.dataset.time;if(!day5.medLogs[id4])day5.medLogs[id4]={m:false,n:false,e:false,note:''};day5.medLogs[id4][tm]=!day5.medLogs[id4][tm];save();renderApp();break;}
+    case 'toggle-doc-all':docShowAll=!docShowAll;renderApp();break;
+    case 'toggle-doc':if(docOpen){docOpen=false;docShowAll=false;}else{docOpen=true;docShowAll=!dayHasDocRecords(curDate);}renderApp();break;
+    case 'open-doc-form':docForm={date:curDate,reason:'',duration:'',hospital:'',diagnosis:'',medsGiven:'',note:''};renderApp();break;
+    case 'doc-cancel':docForm=null;renderApp();break;
+    case 'doc-save':{if(!docForm)break;var date=document.getElementById('docDate')?.value||curDate,reason=(document.getElementById('docReason')?.value||'').trim();if(!reason){showToast('请填原因');break;}state.doctors.push({id:'doc'+Date.now(),date:date,reason:reason,duration:(document.getElementById('docDuration')?.value||'').trim(),hospital:(document.getElementById('docHospital')?.value||'').trim(),diagnosis:(document.getElementById('docDiagnosis')?.value||'').trim(),medsGiven:(document.getElementById('docMedsGiven')?.value||'').trim(),note:(document.getElementById('docNote')?.value||'').trim()});docForm=null;save();renderApp();showToast('已保存');break;}
+    case 'del-doc':{state.doctors=state.doctors.filter(function(d){return d.id!==el.dataset.id;});save();renderApp();showToast('已删除');break;}
+    case 'toggle-expiry':expiryOpen=!expiryOpen;renderApp();break;
+    case 'open-expiry-note':{var enItem=state.expiryItems.filter(function(x){return x.id===el.dataset.id;})[0];if(enItem){expiryNoteModal={id:enItem.id};renderApp();}break;}
+    case 'expiry-note-cancel':expiryNoteModal=null;renderApp();break;
+    case 'expiry-note-save':{if(!expiryNoteModal)break;var enText=(document.getElementById('expiryNoteText')?.value||'').trim(),enTarget=state.expiryItems.filter(function(x){return x.id===expiryNoteModal.id;})[0];if(enTarget)enTarget.note=enText;expiryNoteModal=null;save();renderApp();showToast('备注已保存');break;}
+    case 'toggle-expiry-item':{var exId=el.dataset.id;if(expandedExpiry[exId])delete expandedExpiry[exId];else expandedExpiry[exId]=true;renderApp();break;}
+    case 'add-expiry':expiryForm={mode:'new',id:'',name:'',expiry:'',note:''};renderApp();break;
+    case 'edit-expiry':{var editIt=state.expiryItems.filter(function(x){return x.id===el.dataset.id;})[0];if(editIt){expiryForm={mode:'edit',id:editIt.id,name:editIt.name,expiry:editIt.expiry,note:editIt.note||''};renderApp();}break;}
+    case 'expiry-cancel':expiryForm=null;renderApp();break;
+    case 'expiry-save':{if(!expiryForm)break;var exName=(document.getElementById('expiryName')?.value||'').trim(),exDate=(document.getElementById('expiryDate')?.value||'').trim(),exNote=(document.getElementById('expiryNote')?.value||'').trim();if(!exName){showToast('请填写物品名称');break;}if(!/^\d{4}-\d{2}-\d{2}$/.test(exDate)){showToast('请选择到期日期');break;}if(expiryForm.mode==='new')state.expiryItems.push({id:'e'+Date.now(),name:exName,expiry:exDate,note:exNote});else{var exTarget=state.expiryItems.filter(function(x){return x.id===expiryForm.id;})[0];if(exTarget){exTarget.name=exName;exTarget.expiry=exDate;exTarget.note=exNote;delete exTarget.snoozeOn;}}expiryForm=null;save();renderApp();showToast('已保存');break;}
+    case 'delete-expiry':{var delIt=state.expiryItems.filter(function(x){return x.id===el.dataset.id;})[0];if(!delIt)break;askConfirm('删除物品','删除「'+delIt.name+'」后不会保留在已处理记录里，确定吗？',function(){state.expiryItems=state.expiryItems.filter(function(x){return x.id!==delIt.id;});delete expandedExpiry[delIt.id];save();renderApp();showToast('已删除');},'删除');break;}
+    case 'process-expiry':{var procIt=state.expiryItems.filter(function(x){return x.id===el.dataset.id;})[0];if(!procIt)break;askConfirm('处理物品','确认「'+procIt.name+'」已经处理了吗？处理后会从提醒中消失，并保留在“已处理记录”里。',function(){processExpiryItem(procIt.id);},'确认处理');break;}
+    case 'toggle-expiry-history':showProcessed=!showProcessed;renderApp();break;
+    case 'restore-expiry':{var hi=(state.expiryHistory||[]).findIndex(function(x){return x.id===el.dataset.id;});if(hi>=0){var hit=state.expiryHistory.splice(hi,1)[0];delete hit.processedAt;delete hit.snoozeOn;state.expiryItems.push(hit);save();renderApp();showToast('已恢复到物品有效期');}break;}
+    case 'dismiss-near':{var td=todayStr(),changed=false;(state.expiryItems||[]).forEach(function(x){var nx=diffDays(x.expiry,td);if(nx>=0&&nx<=7){x.snoozeOn=td;changed=true;}});getActiveTodos().forEach(function(x){var r=todoReminder(x,td);if(!r)return;if(r.kind==='daily'){x.snoozeOn=td;changed=true;}else if(r.kind==='milestone'){if(!x.reminders)x.reminders={};x.reminders[r.key]=true;changed=true;}});if(changed){save();renderApp();showToast('今天不再提醒临期内容');}break;}
+    case 'toggle-todo':todoOpen=!todoOpen;renderApp();break;
+    case 'toggle-todo-done':todoDoneOpen=!todoDoneOpen;renderApp();break;
+    case 'add-todo':todoForm={mode:'new',id:'',name:'',due:'',note:''};renderApp();break;
+    case 'edit-todo':{var etd=state.todos.filter(function(x){return x.id===el.dataset.id;})[0];if(etd){todoForm={mode:'edit',id:etd.id,name:etd.name,due:etd.due||'',note:etd.note||''};renderApp();}break;}
+    case 'todo-cancel':todoForm=null;renderApp();break;
+    case 'todo-save':{if(!todoForm)break;var tdnm=(document.getElementById('todoName')?.value||'').trim(),tddue=(document.getElementById('todoDue')?.value||'').trim(),tdnote=(document.getElementById('todoNote')?.value||'').trim();if(!tdnm){showToast('请填写待办名称');break;}if(tddue&&!/^\d{4}-\d{2}-\d{2}$/.test(tddue)){showToast('日期格式不对');break;}if(todoForm.mode==='new'){state.todos.push({id:'t'+Date.now()+Math.random().toString(36).slice(2,5),name:tdnm,due:tddue,note:tdnote,done:false,completedAt:'',createdAt:todayStr(),reminders:{},snoozeOn:''});}else{var tdt=state.todos.filter(function(x){return x.id===todoForm.id;})[0];if(tdt){tdt.name=tdnm;tdt.due=tddue;tdt.note=tdnote;tdt.reminders={};delete tdt.snoozeOn;}}todoForm=null;if(getActiveTodos().length)todoOpen=true;save();renderApp();showToast('已保存');break;}
+    case 'todo-delete':{if(!todoForm||todoForm.mode!=='edit')break;var tddid=todoForm.id,tddname=todoForm.name;todoForm=null;askConfirm('删除待办','确定删除「'+tddname+'」吗？',function(){state.todos=state.todos.filter(function(x){return x.id!==tddid;});todoOpen=getActiveTodos().length>0||hasDoneTodosOn(curDate);save();renderApp();showToast('已删除');},'删除');break;}
+    case 'todo-complete':case 'complete-todo-top':{var tdot=state.todos.filter(function(x){return x.id===el.dataset.id;})[0];if(tdot){tdot.done=true;tdot.completedAt=curDate;delete tdot.snoozeOn;save();todoOpen=true;renderApp();showToast('已完成');}break;}
+    case 'todo-restore':{var tdres=state.todos.filter(function(x){return x.id===el.dataset.id;})[0];if(tdres){tdres.done=false;delete tdres.completedAt;delete tdres.snoozeOn;save();if(getActiveTodos().length>0)todoOpen=true;renderApp();showToast('已撤销完成');}break;}
+    case 'todo-delete-done':{var tddel=state.todos.filter(function(x){return x.id===el.dataset.id;})[0];if(!tddel)break;askConfirm('删除已完成待办','确定永久删除「'+tddel.name+'」吗？',function(){state.todos=state.todos.filter(function(x){return x.id!==tddel.id;});save();renderApp();showToast('已删除');},'删除');break;}
+    case 'jump-day':curDate=el.dataset.date;curMonth=curDate.slice(0,7);calPicker=null;tab='today';syncPanelsForDate();renderApp();window.scrollTo(0,0);break;
+    case 'export':exportData();break;
+    case 'import':importData();break;
+    case 'clear':askConfirm('清除所有数据','确定清除所有数据？不可恢复，建议先导出备份。',function(){state=defaultState();save();pendingConfirm=null;syncPanelsForDate();renderApp();showToast('已清空');});break;
+  }
+});
+document.getElementById('app').addEventListener('input',function(e){
+  var t=e.target;
+  if(t.hasAttribute('data-poop-note'))poopDraft.note=t.value;
+  if(t.hasAttribute('data-gratitude')){var day=ensureDay(curDate);day.gratitude=t.value;save();}
+  if(t.id==='newMedInput')newMedName=t.value;
+  if(t.hasAttribute('data-sleep-h')||t.hasAttribute('data-sleep-m')){
+    var raw=t.value.replace(/\D/g,'').slice(0,2);
+    if(t.value!==raw)t.value=raw;
+    if(t._sleepAutoBlur){clearTimeout(t._sleepAutoBlur);t._sleepAutoBlur=null;}
+    var fieldInfo=commitSleepField(t,raw);
+    if(raw.length>=2)settleSleepField(t,fieldInfo);
+    else if(raw.length===1){
+      t._sleepAutoBlur=setTimeout(function(){
+        t._sleepAutoBlur=null;
+        if(document.activeElement!==t||t.value!==raw)return;
+        var padded=raw.padStart(2,'0');t.value=padded;
+        settleSleepField(t,commitSleepField(t,padded));
+      },600);
+    }
+    return;
+  }
+  if(t.hasAttribute('data-daily-count')){
+    var id=t.getAttribute('data-daily-count'),val=t.value.trim(),dayC=ensureDay(curDate);if(!dayC.checkins)dayC.checkins={};
+    if(!dayC.checkins[id])dayC.checkins[id]={done:false,count:'',note:''};
+    dayC.checkins[id].count=val;dayC.checkins[id].done=val!==''&&Number(val)>0;
+    save();var row=t.closest('.daily-row');if(row)row.classList.toggle('done',dayC.checkins[id].done);var liveCount=state.dailyItems.filter(function(x){return isCheckinDone(dayC.checkins[x.id]);}).length,liveEl=document.getElementById('dailyCountText');if(liveEl)liveEl.textContent=liveCount+'/'+state.dailyItems.length+' 已完成';
+    if(t._countAutoBlur)clearTimeout(t._countAutoBlur);
+    t._countAutoBlur=setTimeout(function(){t._countAutoBlur=null;if(document.activeElement===t)t.blur();},600);
+  }
+  if(t.hasAttribute('data-med-note')){
+    var dayM=ensureDay(curDate);if(!dayM.medLogs)dayM.medLogs={};var idM=t.getAttribute('data-med-note');
+    if(!dayM.medLogs[idM])dayM.medLogs[idM]={m:false,n:false,e:false,note:''};dayM.medLogs[idM].note=t.value;save();
+  }
+});
+document.getElementById('app').addEventListener('change',function(e){
+  var t=e.target;
+  if(t.hasAttribute('data-month-input')){curMonth=t.value||todayStr().slice(0,7);renderApp();}
+  if(t.id==='calMonthPick'){calPicker=t.value;renderApp();}
+});
+document.getElementById('app').addEventListener('keydown',function(e){
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.period-single')){e.preventDefault();e.target.click();return;}
+  if(e.key==='Enter'&&e.target.id==='newMedInput'){e.preventDefault();var mb=document.querySelector('[data-action="add-med"]');if(mb)mb.click();}
+});
+document.getElementById('app').addEventListener('focusout',function(e){
+  var t=e.target;
+  if(t._sleepAutoBlur){clearTimeout(t._sleepAutoBlur);t._sleepAutoBlur=null;}
+  if(t._countAutoBlur){clearTimeout(t._countAutoBlur);t._countAutoBlur=null;}
+});
+state=load();
+syncPanelsForDate();
+renderApp();
+
+/* PWA：只在 HTTPS 或本机测试地址上注册离线缓存；直接从本地 HTML 打开时保持原样。 */
+(function(){
+  if(!('serviceWorker' in navigator)) return;
+  var scheme=location.protocol;
+  var isLocal=location.hostname==='localhost'||location.hostname==='127.0.0.1'||location.hostname==='[::1]';
+  if(scheme!=='https:'&&!(scheme==='http:'&&isLocal)) return;
+  window.addEventListener('load',function(){
+    navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(function(){});
+  });
+  if(navigator.storage&&navigator.storage.persist){
+    navigator.storage.persist().catch(function(){});
+  }
+})();
+</script>
+</body>
+</html>
